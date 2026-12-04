@@ -51,10 +51,10 @@ contract SolvStakingTest is Test {
         assertEq(staking.lockDuration(1), 90 days);
         assertEq(staking.lockDuration(2), 180 days);
         assertEq(staking.lockDuration(3), 360 days);
-        assertEq(staking.aprBps(0), 560);
-        assertEq(staking.aprBps(1), 1260);
-        assertEq(staking.aprBps(2), 1930);
-        assertEq(staking.aprBps(3), 2620);
+        assertEq(staking.aprBps(0), 400);
+        assertEq(staking.aprBps(1), 500);
+        assertEq(staking.aprBps(2), 600);
+        assertEq(staking.aprBps(3), 800);
     }
 
     function test_badTierReverts() public {
@@ -66,11 +66,11 @@ contract SolvStakingTest is Test {
     }
 
     function test_quoteRewardMatchesFormula() public view {
-        // 1,000 sUSD for 360 days at 26.2%  ->  258.410958 USDC
-        assertEq(staking.quoteReward(1_000e6, 3), (1_000e6 * 2620 * 360 days) / (10_000 * YEAR));
-        assertEq(staking.quoteReward(1_000e6, 3), 258_410958);
-        // 100 sUSD for 30 days at 5.6%  ->  0.460273 USDC
-        assertEq(staking.quoteReward(100e6, 0), 460273);
+        // 1,000 sUSD for 360 days at 8%  ->  78.904109 USDC
+        assertEq(staking.quoteReward(1_000e6, 3), (1_000e6 * 800 * 360 days) / (10_000 * YEAR));
+        assertEq(staking.quoteReward(1_000e6, 3), 78_904109);
+        // 100 sUSD for 30 days at 4%  ->  0.328767 USDC
+        assertEq(staking.quoteReward(100e6, 0), 328767);
     }
 
     // ---------------------------------------------------------- staking
@@ -98,15 +98,18 @@ contract SolvStakingTest is Test {
     }
 
     function test_stakeRejectedWhenPoolTooLow() public {
-        // 10,000 sUSD for 360 days needs ~2,584 USDC; pool holds 1,000.
+        // Leave only 50 USDC free; 1,000 sUSD for 360 days needs ~78.90 USDC.
+        vm.prank(owner);
+        staking.withdrawUnreserved(owner, 950e6);
         vm.prank(alice);
         vm.expectRevert("Staking: reward pool too low");
-        staking.stake(10_000e6, 3);
+        staking.stake(1_000e6, 3);
     }
 
     function test_poolCannotBeOvercommitted() public {
         // Fill the pool with stakes until nothing is left.
-        _stake(alice, 3_800e6, 3); // ~981.98 USDC reserved
+        _stake(alice, 10_000e6, 3); // ~789.04 USDC reserved
+        _stake(bob, 2_600e6, 3); // ~205.15 USDC reserved
         uint256 left = staking.availableRewards();
         assertLt(left, 20e6);
         vm.prank(bob);

@@ -461,10 +461,10 @@ export async function fetchAccountState(holder: string): Promise<AccountState> {
 
 // Must match SolvStaking.sol (fixed APR, fully pre-funded).
 export const STAKE_TIERS = [
-  { tier: 0, days: 30, aprBps: 560, label: '30 days' },
-  { tier: 1, days: 90, aprBps: 1260, label: '90 days' },
-  { tier: 2, days: 180, aprBps: 1930, label: '180 days' },
-  { tier: 3, days: 360, aprBps: 2620, label: '360 days' },
+  { tier: 0, days: 30, aprBps: 400, label: '30 days' },
+  { tier: 1, days: 90, aprBps: 500, label: '90 days' },
+  { tier: 2, days: 180, aprBps: 600, label: '180 days' },
+  { tier: 3, days: 360, aprBps: 800, label: '360 days' },
 ] as const;
 
 export const formatApr = (aprBps: number) => `${Number((aprBps / 100).toFixed(2))}%`;
@@ -503,10 +503,10 @@ async function rawCall(to: string, data: string): Promise<string> {
 
 export async function fetchStakingState(holder: string | null): Promise<StakingState> {
   const st = ELYSIUM_MAINNET.stakingContract;
-  // aprBps(3) must be 2620 on the current contract (360-day tier); older
+  // aprBps(3) must be 800 on the current contract (360-day tier); older
   // staking contracts don't have it.
   const aprTop = await ethCall(st, '0x05146f56' + uintWord(3n)).catch(() => 0n);
-  if (aprTop !== 2620n) {
+  if (aprTop !== 800n) {
     throw new Error(
       'The staking contract address in VITE_SOLV_STAKING_CONTRACT is the old version. Deploy the fixed-APR staking contract and update the address.'
     );

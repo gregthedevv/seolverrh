@@ -182,7 +182,7 @@ export function StakePage() {
           title={asset === 'susd' ? 'Stake sUSD' : 'Stake SLVR'}
           lead={
             asset === 'susd'
-              ? 'Lock sUSD and earn a fixed APR in USDG: 5.6% for 30 days, 12.6% for 90 days, 19.3% for 180 days, 26.2% for 360 days. Claim rewards any time; your sUSD unlocks when the lock ends.'
+              ? 'Lock sUSD and earn a fixed APR in USDG: 4% for 30 days, 5% for 90 days, 6% for 180 days, 8% for 360 days. Claim rewards any time; your sUSD unlocks when the lock ends.'
               : 'SLVR token staking is coming soon, with the same lock periods and APRs as sUSD.'
           }
         />

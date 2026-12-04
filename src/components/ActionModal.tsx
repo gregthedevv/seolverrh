@@ -54,7 +54,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How does staking work?',
-    a: 'Lock sUSD for 30, 90, 180 or 360 days at a fixed APR of 5.6%, 12.6%, 19.3% or 26.2%, paid in USDG. Your full reward is fixed when you stake and accrues every second; claim it any time. Your sUSD unlocks when the lock ends.',
+    a: 'Lock sUSD for 30, 90, 180 or 360 days at a fixed APR of 4%, 5%, 6% or 8%, paid in USDG. Your full reward is fixed when you stake and accrues every second; claim it any time. Your sUSD unlocks when the lock ends.',
   },
   {
     q: 'Where do staking rewards come from?',
@@ -870,7 +870,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
             >
               <span>
                 <span className="block text-sm font-medium">Stake your sUSD</span>
-                <span className="block text-xs text-black/55">Lock for 30 to 360 days and earn up to 26.2% APR in USDG.</span>
+                <span className="block text-xs text-black/55">Lock for 30 to 360 days and earn up to 8% APR in USDG.</span>
               </span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
@@ -1227,7 +1227,7 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
                   {isStakingDeployed() ? 'Fixed-APR sUSD staking is live' : 'Fixed-APR sUSD staking is coming'}
                 </h3>
                 <p className="text-sm text-black/65 leading-relaxed">
-                  Lock sUSD for 30 to 360 days and earn 5.6% to 26.2% APR in USDG, fully pre-funded from the reward pool.
+                  Lock sUSD for 30 to 360 days and earn 4% to 8% APR in USDG, fully pre-funded from the reward pool.
                   SLVR token staking will follow with the same rates.
                 </p>
               </div>

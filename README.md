@@ -62,10 +62,10 @@ Kontrak: [`contracts/SolvStaking.sol`](contracts/SolvStaking.sol)
 
 | Masa kunci | APR tetap (dibayar USDG) |
 | --- | --- |
-| 30 hari | 5,6% |
-| 90 hari | 12,6% |
-| 180 hari | 19,3% |
-| 360 hari | 26,2% |
+| 30 hari | 4% |
+| 90 hari | 5% |
+| 180 hari | 6% |
+| 360 hari | 8% |
 
 - Hadiah satu stake = jumlah × APR × masa kunci / 365 hari, **dipatok saat stake**, dan mengalir tiap detik sampai unlock.
 - Setiap stake **dibiayai penuh di muka**: stake hanya diterima kalau pool hadiah USDG masih cukup untuk membayar
@@ -74,7 +74,7 @@ Kontrak: [`contracts/SolvStaking.sol`](contracts/SolvStaking.sol)
 - Owner: mengisi pool (`fundRewards`), menghentikan **stake baru** (`setStakingPaused`), menarik USDG yang
   **belum dicadangkan** (`withdrawUnreserved`). Owner **tidak bisa** menyentuh sUSD yang di-stake atau USDG yang sudah
   dicadangkan untuk staker. Klaim dan withdraw tidak bisa di-pause.
-- Kebutuhan pool, contoh 100 USDG cukup untuk ±21.700 sUSD (30 hari), ±3.200 sUSD (90 hari), ±1.050 sUSD (180 hari), atau ±387 sUSD (360 hari).
+- Kebutuhan pool, contoh 100 USDG cukup untuk ±30.400 sUSD (30 hari), ±8.100 sUSD (90 hari), ±3.380 sUSD (180 hari), atau ±1.270 sUSD (360 hari).
 
 Langkah (di `https://<domain>/deploy.html`, ditandatangani wallet owner):
 1. Connect → Compile.

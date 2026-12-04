@@ -4,10 +4,10 @@ pragma solidity 0.8.24;
 /**
  * @title SolvStaking — lock sUSD, earn a fixed APR in USDC
  * @notice Stake sUSD for a fixed lock and earn a fixed APR, paid in USDC:
- *           30 days  →  5.60% APR
- *           90 days  → 12.60% APR
- *          180 days  → 19.30% APR
- *          360 days  → 26.20% APR
+ *           30 days  →  4.00% APR
+ *           90 days  →  5.00% APR
+ *          180 days  →  6.00% APR
+ *          360 days  →  8.00% APR
  *
  *         The full reward for a stake is fixed when you stake
  *         (amount × APR × lock / 365 days) and accrues linearly until unlock.
@@ -99,12 +99,12 @@ contract SolvStaking {
         revert("Staking: bad tier");
     }
 
-    /// @notice APR in basis points (560 = 5.60%).
+    /// @notice APR in basis points (400 = 4.00%).
     function aprBps(uint8 tier) public pure returns (uint256) {
-        if (tier == 0) return 560;
-        if (tier == 1) return 1260;
-        if (tier == 2) return 1930;
-        if (tier == 3) return 2620;
+        if (tier == 0) return 400;
+        if (tier == 1) return 500;
+        if (tier == 2) return 600;
+        if (tier == 3) return 800;
         revert("Staking: bad tier");
     }
 

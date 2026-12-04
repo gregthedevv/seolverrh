@@ -60,7 +60,7 @@
 
   <section class="step" id="s4">
     <h2><span class="dot">4</span>Deploy staking</h2>
-    <p>Deploys <code>SolvStaking</code> for the sUSD address above. Fixed APR paid in USDG: 30 days 5.6%, 90 days 12.6%, 180 days 19.3%, 360 days 26.2%.</p>
+    <p>Deploys <code>SolvStaking</code> for the sUSD address above. Fixed APR paid in USDG: 30 days 4%, 90 days 5%, 180 days 6%, 360 days 8%.</p>
     <button id="b4" disabled>Deploy staking</button>
     <div class="out" id="o4"></div>
   </section>
@@ -71,7 +71,7 @@
     <label for="stk">Staking contract address</label>
     <input id="stk" placeholder="0x…" autocomplete="off" spellcheck="false" />
     <label for="amt">USDG amount</label><input id="amt" inputmode="decimal" placeholder="100" />
-    <p style="font-size:13px;color:#555;margin:-4px 0 12px">Example: 100 USDG covers about 21,700 sUSD staked for 30 days (5.6%), 3,200 sUSD for 90 days (12.6%), 1,050 sUSD for 180 days (19.3%), or 387 sUSD for 360 days (26.2%).</p>
+    <p style="font-size:13px;color:#555;margin:-4px 0 12px">Example: 100 USDG covers about 30,400 sUSD staked for 30 days (4%), 8,100 sUSD for 90 days (5%), 3,380 sUSD for 180 days (6%), or 1,270 sUSD for 360 days (8%).</p>
     <button id="b5" disabled>Fund rewards</button>
     <div class="out" id="o5"></div>
   </section>
@@ -166,7 +166,7 @@
       $('b2').disabled = true;
       say('o2', 'Downloading sources and compiler…');
       const [a, b] = await Promise.all(['USDSolv.sol', 'SolvStaking.sol'].map((f) => fetch(SRC + f + '?v=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('Could not load ' + f); return r.text(); })));
-      if (!b.includes('function aprBps') || !b.includes('return 2620;')) throw new Error('This page loaded an old SolvStaking.sol. Wait a minute for Vercel to finish deploying, then reload.');
+      if (!b.includes('function aprBps') || !b.includes('return 800;')) throw new Error('This page loaded an old SolvStaking.sol. Wait a minute for Vercel to finish deploying, then reload.');
       const worker = new Worker(URL.createObjectURL(new Blob([`self.onmessage=(e)=>{importScripts(${JSON.stringify(SOLC_URL)});const c=Module.cwrap('solidity_compile','string',['string','number','number']);self.postMessage(c(JSON.stringify(e.data),0,0));};`], { type: 'text/javascript' })));
       const input = { language: 'Solidity', sources: { 'USDSolv.sol': { content: a }, 'SolvStaking.sol': { content: b } }, settings: { optimizer: { enabled: true, runs: 200 }, evmVersion: 'shanghai', outputSelection: { '*': { '*': ['evm.bytecode.object'] } } } };
       say('o2', 'Compiling…');
@@ -214,7 +214,7 @@
       const addr = r.contractAddress;
       const owner = '0x' + (await rpc('eth_call', [{ to: addr, data: '0x8da5cb5b' }, 'latest'])).slice(-40);
       const aprTop = await call(addr, APR_SEL + word('3')).catch(() => 0n);
-      showAddr('o4', 'Staking deployed.', addr, (owner.toLowerCase() === account.toLowerCase() ? '✓ owner is you' : '✗ unexpected owner') + ' · ' + (aprTop === 2620n ? '✓ fixed APR (360d 26.2%)' : '✗ not the current staking contract'));
+      showAddr('o4', 'Staking deployed.', addr, (owner.toLowerCase() === account.toLowerCase() ? '✓ owner is you' : '✗ unexpected owner') + ' · ' + (aprTop === 800n ? '✓ fixed APR (360d 8%)' : '✗ not the current staking contract'));
       $('stk').value = addr;
       $('s4').classList.add('done');
       $('o4').insertAdjacentHTML('beforeend', '<p style="margin:10px 0 0">In Vercel set <code>VITE_SOLV_STAKING_CONTRACT</code> to this address and redeploy.</p>');
@@ -237,7 +237,7 @@
       const owner = '0x' + (await rpc('eth_call', [{ to: stk, data: '0x8da5cb5b' }, 'latest'])).slice(-40);
       if (owner.toLowerCase() !== account.toLowerCase()) throw new Error('Only the staking owner can fund rewards.');
       const aprTop = await call(stk, APR_SEL + word('3')).catch(() => 0n);
-      if (aprTop !== 2620n) throw new Error('That address is not the current staking contract (expected 360-day APR of 26.2%). Deploy the new one in step 4 and use its address.');
+      if (aprTop !== 800n) throw new Error('That address is not the current staking contract (expected 360-day APR of 8%). Deploy the new one in step 4 and use its address.');
       const bal = await call(USDG, '0x70a08231' + word(account));
       if (bal < amt) throw new Error('Not enough USDG in this wallet.');
       const allowance = await call(USDG, '0xdd62ed3e' + word(account) + word(stk));

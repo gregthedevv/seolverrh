@@ -165,7 +165,7 @@ export function FeaturesPage() {
           </div>
           <Grid>
             <Item title="Reward fixed at stake time">
-              Reward = amount × APR × lock days ÷ 365. Example: 1,000 sUSD for 360 days at 26.2% earns about 258.41 USDG. The
+              Reward = amount × APR × lock days ÷ 365. Example: 1,000 sUSD for 360 days at 8% earns about 78.90 USDG. The
               app shows the exact amount before you confirm.
             </Item>
             <Item title="Every stake is pre-funded">
