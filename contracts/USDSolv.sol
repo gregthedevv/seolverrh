@@ -2,7 +2,7 @@
 pragma solidity 0.8.24;
 
 /**
- * @title USD Solv (sUSD) — USDC-backed 1:1 vault token on Robinhood Chain
+ * @title USD Solv (sUSD) — USDG-backed 1:1 vault token on Robinhood Chain
  * @notice Deposit USDG on Robinhood Chain and receive sUSD 1:1. Redeem sUSD at any
  *         time to get the same amount of USDC back.
  *
