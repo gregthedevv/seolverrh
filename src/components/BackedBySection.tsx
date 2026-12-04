@@ -13,10 +13,10 @@ const ITEM_STYLE: React.CSSProperties = {
 };
 
 const BACKERS: BackerItem[] = [
-  'Elysium',
-  'HyperEVM',
+  'Robinhood Chain',
+  'Ethereum',
   'Arbitrum Orbit',
-  'USDC',
+  'USDG',
   'ERC-20',
   'Solidity',
 ].map((name) => ({ name, style: ITEM_STYLE }));

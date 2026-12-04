@@ -33,11 +33,11 @@
 <body>
 <main>
   <h1>SOLVER owner tools</h1>
-  <p class="sub">Owner-only page for Elysium mainnet (chain 99901). Every action is signed in your own wallet.</p>
+  <p class="sub">Owner-only page for Robinhood Chain mainnet (chain 4663). Every action is signed in your own wallet.</p>
 
   <section class="step" id="s1">
     <h2><span class="dot">1</span>Connect wallet</h2>
-    <p>Connects MetaMask and switches it to Elysium.</p>
+    <p>Connects MetaMask and switches it to Robinhood Chain.</p>
     <button id="b1">Connect MetaMask</button>
     <div class="out" id="o1"></div>
   </section>
@@ -51,7 +51,7 @@
 
   <section class="step" id="s3">
     <h2><span class="dot">3</span>sUSD (on-chain name “USD Solv”)</h2>
-    <p>Already deployed? Paste its address and skip the button. Otherwise deploy it here (backing asset: canonical USDC).</p>
+    <p>Already deployed? Paste its address and skip the button. Otherwise deploy it here (backing asset: USDG).</p>
     <label for="susd">sUSD contract address</label>
     <input id="susd" placeholder="0x…" autocomplete="off" spellcheck="false" />
     <button id="b3" disabled>Deploy sUSD</button>
@@ -60,28 +60,28 @@
 
   <section class="step" id="s4">
     <h2><span class="dot">4</span>Deploy staking</h2>
-    <p>Deploys <code>SolvStaking</code> for the sUSD address above. Fixed APR paid in USDC: 30 days 5.6%, 90 days 12.6%, 180 days 19.3%, 360 days 26.2%.</p>
+    <p>Deploys <code>SolvStaking</code> for the sUSD address above. Fixed APR paid in USDG: 30 days 5.6%, 90 days 12.6%, 180 days 19.3%, 360 days 26.2%.</p>
     <button id="b4" disabled>Deploy staking</button>
     <div class="out" id="o4"></div>
   </section>
 
   <section class="step" id="s5">
-    <h2><span class="dot">5</span>Fund USDC reward pool</h2>
-    <p>Adds USDC to the reward pool. Each new stake reserves its full reward from this pool, so stakes are only accepted while the pool can pay them. Two confirmations: approve, then fund. Unreserved USDC stays yours to withdraw later.</p>
+    <h2><span class="dot">5</span>Fund USDG reward pool</h2>
+    <p>Adds USDG to the reward pool. Each new stake reserves its full reward from this pool, so stakes are only accepted while the pool can pay them. Two confirmations: approve, then fund. Unreserved USDG stays yours to withdraw later.</p>
     <label for="stk">Staking contract address</label>
     <input id="stk" placeholder="0x…" autocomplete="off" spellcheck="false" />
-    <label for="amt">USDC amount</label><input id="amt" inputmode="decimal" placeholder="100" />
-    <p style="font-size:13px;color:#555;margin:-4px 0 12px">Example: 100 USDC covers about 21,700 sUSD staked for 30 days (5.6%), 3,200 sUSD for 90 days (12.6%), 1,050 sUSD for 180 days (19.3%), or 387 sUSD for 360 days (26.2%).</p>
+    <label for="amt">USDG amount</label><input id="amt" inputmode="decimal" placeholder="100" />
+    <p style="font-size:13px;color:#555;margin:-4px 0 12px">Example: 100 USDG covers about 21,700 sUSD staked for 30 days (5.6%), 3,200 sUSD for 90 days (12.6%), 1,050 sUSD for 180 days (19.3%), or 387 sUSD for 360 days (26.2%).</p>
     <button id="b5" disabled>Fund rewards</button>
     <div class="out" id="o5"></div>
   </section>
 </main>
 <script>
 {
-  const CHAIN = '0x1863d';
-  const RPC = 'https://rpc.elysium.kinetiq.xyz';
-  const EXPLORER = 'https://elysium.kinetiq.xyz';
-  const USDC = '0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65';
+  const CHAIN = '0x1237';
+  const RPC = 'https://rpc.mainnet.chain.robinhood.com';
+  const EXPLORER = 'https://robinhoodchain.blockscout.com';
+  const USDG = '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168'; // USDG (Paxos) on Robinhood Chain
   const SRC = '/contracts/'; // same deployment as this page
   const SOLC_URL = 'https://binaries.soliditylang.org/bin/soljson-v0.8.24+commit.e11b9ed9.js';
   const $ = (id) => document.getElementById(id);
@@ -100,7 +100,7 @@
     return j.result;
   };
   const call = async (to, data) => BigInt((await rpc('eth_call', [{ to, data }, 'latest'])) || '0x0');
-  const ensureChain = async () => { if ((await eth.request({ method: 'eth_chainId' })) !== CHAIN) throw new Error('Switch MetaMask to Elysium (99901) first.'); };
+  const ensureChain = async () => { if ((await eth.request({ method: 'eth_chainId' })) !== CHAIN) throw new Error('Switch MetaMask to Robinhood Chain (4663) first.'); };
   const waitReceipt = async (hash) => {
     for (let i = 0; i < 150; i++) {
       const r = await rpc('eth_getTransactionReceipt', [hash]).catch(() => null);
@@ -146,12 +146,12 @@
           await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN }] });
         } catch (e) {
           if (e.code !== 4902 && e.code !== -32603) throw e;
-          await eth.request({ method: 'wallet_addEthereumChain', params: [{ chainId: CHAIN, chainName: 'Elysium', nativeCurrency: { name: 'HYPE', symbol: 'HYPE', decimals: 18 }, rpcUrls: [RPC], blockExplorerUrls: [EXPLORER] }] });
+          await eth.request({ method: 'wallet_addEthereumChain', params: [{ chainId: CHAIN, chainName: 'Robinhood Chain', nativeCurrency: { name: 'ETH', symbol: 'ETH', decimals: 18 }, rpcUrls: [RPC], blockExplorerUrls: [EXPLORER] }] });
         }
       }
       await ensureChain();
       const bal = Number(BigInt(await rpc('eth_getBalance', [account, 'latest']))) / 1e18;
-      say('o1', `Connected ${esc(account.slice(0, 6))}…${esc(account.slice(-4))} · ${bal.toFixed(5)} HYPE`, 'ok');
+      say('o1', `Connected ${esc(account.slice(0, 6))}…${esc(account.slice(-4))} · ${bal.toFixed(5)} ETH`, 'ok');
       $('s1').classList.add('done');
       $('b2').disabled = false;
       refreshButtons();
@@ -191,10 +191,10 @@
     try {
       $('b3').disabled = true;
       await ensureChain();
-      const r = await send('o3', { data: '0x' + bin.solv + word(USDC), gas: '0x' + (1600000).toString(16) }, 'Deploy sUSD');
+      const r = await send('o3', { data: '0x' + bin.solv + word(USDG) }, 'Deploy sUSD');
       const addr = r.contractAddress;
       const asset = '0x' + (await rpc('eth_call', [{ to: addr, data: '0x38d52e0f' }, 'latest'])).slice(-40);
-      showAddr('o3', 'sUSD deployed.', addr, asset.toLowerCase() === USDC.toLowerCase() ? '✓ backed by USDC' : '✗ unexpected asset');
+      showAddr('o3', 'sUSD deployed.', addr, asset.toLowerCase() === USDG.toLowerCase() ? '✓ backed by USDG' : '✗ unexpected asset');
       $('susd').value = addr;
       $('s3').classList.add('done');
     } catch (e) {
@@ -209,8 +209,8 @@
       await ensureChain();
       const susd = $('susd').value.trim();
       const asset = '0x' + (await rpc('eth_call', [{ to: susd, data: '0x38d52e0f' }, 'latest'])).slice(-40);
-      if (asset.toLowerCase() !== USDC.toLowerCase()) throw new Error('That address is not an sUSD contract backed by USDC.');
-      const r = await send('o4', { data: '0x' + bin.staking + word(susd) + word(USDC), gas: '0x' + (2500000).toString(16) }, 'Deploy staking');
+      if (asset.toLowerCase() !== USDG.toLowerCase()) throw new Error('That address is not an sUSD contract backed by USDG.');
+      const r = await send('o4', { data: '0x' + bin.staking + word(susd) + word(USDG) }, 'Deploy staking');
       const addr = r.contractAddress;
       const owner = '0x' + (await rpc('eth_call', [{ to: addr, data: '0x8da5cb5b' }, 'latest'])).slice(-40);
       const aprTop = await call(addr, APR_SEL + word('3')).catch(() => 0n);
@@ -230,7 +230,7 @@
       await ensureChain();
       const stk = $('stk').value.trim();
       const amtStr = $('amt').value.trim();
-      if (!/^\d+(\.\d{1,6})?$/.test(amtStr)) throw new Error('Enter a USDC amount with up to 6 decimals.');
+      if (!/^\d+(\.\d{1,6})?$/.test(amtStr)) throw new Error('Enter a USDG amount with up to 6 decimals.');
       const [w, f = ''] = amtStr.split('.');
       const amt = BigInt(w) * 1000000n + BigInt((f + '000000').slice(0, 6));
       if (amt <= 0n) throw new Error('Amount must be greater than zero.');
@@ -238,15 +238,15 @@
       if (owner.toLowerCase() !== account.toLowerCase()) throw new Error('Only the staking owner can fund rewards.');
       const aprTop = await call(stk, APR_SEL + word('3')).catch(() => 0n);
       if (aprTop !== 2620n) throw new Error('That address is not the current staking contract (expected 360-day APR of 26.2%). Deploy the new one in step 4 and use its address.');
-      const bal = await call(USDC, '0x70a08231' + word(account));
-      if (bal < amt) throw new Error('Not enough USDC in this wallet.');
-      const allowance = await call(USDC, '0xdd62ed3e' + word(account) + word(stk));
+      const bal = await call(USDG, '0x70a08231' + word(account));
+      if (bal < amt) throw new Error('Not enough USDG in this wallet.');
+      const allowance = await call(USDG, '0xdd62ed3e' + word(account) + word(stk));
       if (allowance < amt) {
-        await send('o5', { to: USDC, data: '0x095ea7b3' + word(stk) + word(amt.toString(16)) }, 'Step 1/2 · Approve USDC');
+        await send('o5', { to: USDG, data: '0x095ea7b3' + word(stk) + word(amt.toString(16)) }, 'Step 1/2 · Approve USDG');
       }
       await send('o5', { to: stk, data: '0x93707a19' + word(amt.toString(16)) }, 'Step 2/2 · Fund reward pool');
       const avail = Number(await call(stk, '0x879d9090')) / 1e6;
-      say('o5', `Funded ${esc(amtStr)} USDC. Reward pool available for new stakes: ${avail.toLocaleString(undefined, { maximumFractionDigits: 2 })} USDC.`, 'ok');
+      say('o5', `Funded ${esc(amtStr)} USDG. Reward pool available for new stakes: ${avail.toLocaleString(undefined, { maximumFractionDigits: 2 })} USDG.`, 'ok');
       $('s5').classList.add('done');
     } catch (e) {
       say('o5', esc(errText(e)), 'err');

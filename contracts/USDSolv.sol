@@ -2,8 +2,8 @@
 pragma solidity 0.8.24;
 
 /**
- * @title USD Solv (sUSD) — USDC-backed 1:1 vault token on Elysium
- * @notice Deposit canonical Elysium USDC and receive sUSD 1:1. Redeem sUSD at any
+ * @title USD Solv (sUSD) — USDC-backed 1:1 vault token on Robinhood Chain
+ * @notice Deposit USDG on Robinhood Chain and receive sUSD 1:1. Redeem sUSD at any
  *         time to get the same amount of USDC back.
  *
  *         Trust model (kept deliberately small):
@@ -38,7 +38,7 @@ contract USDSolv {
 
     // ----------------------------------------------------------------- Vault
 
-    /// @notice The collateral token (canonical USDC on Elysium).
+    /// @notice The collateral token (USDG on Robinhood Chain).
     address public immutable asset;
 
     address public owner;
@@ -66,7 +66,7 @@ contract USDSolv {
         _;
     }
 
-    /// @param usdc Address of canonical USDC on Elysium mainnet:
+    /// @param usdc Address of USDG on Robinhood Chain mainnet:
     ///        0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65
     constructor(address usdc) {
         require(usdc != address(0) && usdc.code.length > 0, "USDSolv: bad asset");

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { XIcon, X_URL } from './components/XIcon';
-import { ContractAddress } from './components/ContractAddress';
 import { ArrowRight, ExternalLink, ShieldCheck } from 'lucide-react';
 import { LogoIcon } from './components/LogoIcon';
 import { SolvApp, ActionModal } from './components/ActionModal';
@@ -61,14 +60,13 @@ export function PageShell({ active, children }: { active: Route; children: React
 
       <footer className="relative z-10 border-t border-black/10 px-5 sm:px-6 py-6 text-sm text-black/55">
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <span>SOLVER · Elysium (chain {ELYSIUM_MAINNET.chainIdDecimal})</span>
+          <span>SOLVER · Robinhood Chain (chain {ELYSIUM_MAINNET.chainIdDecimal})</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {isSolvDeployed() && (
               <a href={explorerAddress(ELYSIUM_MAINNET.solvContract)} target="_blank" rel="noreferrer" className="hover:text-black">
                 sUSD contract
               </a>
             )}
-            <ContractAddress variant="footer" />
             <a href={X_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-black">
               <XIcon className="w-3.5 h-3.5" /> X
             </a>
@@ -129,7 +127,7 @@ export default function AppPage() {
       <div className="max-w-xl mx-auto">
         <PageTitle
           title="sUSD"
-          lead="Deposit USDC, get sUSD 1:1, stake it for USDC rewards, and redeem back to USDC whenever you want."
+          lead="Deposit USDG, get sUSD 1:1, stake it for USDG rewards, and redeem back to USDG whenever you want."
         />
         <SolvApp />
       </div>
@@ -168,8 +166,8 @@ function SolvStakeSoon() {
         </button>
       </div>
       <p className="rounded-2xl bg-white p-5 border border-black/10 text-sm text-black/65 leading-relaxed">
-        SLVR staking will use the same lock periods and APRs as sUSD staking. The SLVR token is live, but its staking contract
-        is not yet, so there is nothing to stake today. Rates are planned and will be confirmed at launch.
+        SLVR staking will use the same lock periods and APRs as sUSD staking. The SLVR token and its staking contract are
+        not live yet, so there is nothing to stake today. Rates are planned and will be confirmed at launch.
       </p>
     </div>
   );
@@ -184,7 +182,7 @@ export function StakePage() {
           title={asset === 'susd' ? 'Stake sUSD' : 'Stake SLVR'}
           lead={
             asset === 'susd'
-              ? 'Lock sUSD and earn a fixed APR in USDC: 5.6% for 30 days, 12.6% for 90 days, 19.3% for 180 days, 26.2% for 360 days. Claim rewards any time; your sUSD unlocks when the lock ends.'
+              ? 'Lock sUSD and earn a fixed APR in USDG: 5.6% for 30 days, 12.6% for 90 days, 19.3% for 180 days, 26.2% for 360 days. Claim rewards any time; your sUSD unlocks when the lock ends.'
               : 'SLVR token staking is coming soon, with the same lock periods and APRs as sUSD.'
           }
         />
@@ -213,7 +211,7 @@ export function StakePage() {
         <p className="text-sm text-black/55 mt-6">
           Need sUSD first?{' '}
           <a href={APP_URL} className="font-medium text-black underline underline-offset-2">
-            Deposit USDC in the app
+            Deposit USDG in the app
           </a>
           .
         </p>
@@ -229,18 +227,18 @@ export function HowItWorksPage() {
   const steps = [
     {
       n: '1',
-      title: 'Deposit USDC',
-      body: 'Send canonical Elysium USDC to the sUSD contract and receive exactly the same amount of sUSD. First deposits ask for a USDC approval, then the deposit.',
+      title: 'Deposit USDG',
+      body: 'Send USDG to the sUSD contract and receive exactly the same amount of sUSD. First deposits ask for a USDG approval, then the deposit.',
     },
     {
       n: '2',
       title: 'Use or stake sUSD',
-      body: 'sUSD is a standard ERC-20 on Elysium: hold it, send it, use it in apps that accept it, or lock it in staking to earn USDC rewards.',
+      body: 'sUSD is a standard ERC-20 on Robinhood Chain: hold it, send it, use it in apps that accept it, or lock it in staking to earn USDG rewards.',
     },
     {
       n: '3',
       title: 'Redeem any time',
-      body: 'Burn sUSD and get the same amount of USDC back in one transaction. Redemptions cannot be paused by anyone, including the contract owner.',
+      body: 'Burn sUSD and get the same amount of USDG back in one transaction. Redemptions cannot be paused by anyone, including the contract owner.',
     },
   ];
 
@@ -249,7 +247,7 @@ export function HowItWorksPage() {
       <div className="max-w-5xl mx-auto">
         <PageTitle
           title="How SOLVER works"
-          lead="sUSD is a dollar token on Kinetiq’s Elysium, an Arbitrum Orbit layer 2 for Hyperliquid with about 100 ms blocks and HYPE gas. Every sUSD is backed 1:1 by USDC held in a public contract."
+          lead="sUSD is a dollar token on Robinhood Chain, an Ethereum layer 2 built on Arbitrum Orbit that uses ETH for gas. Every sUSD is backed 1:1 by USDG held in a public contract."
         />
 
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
@@ -270,7 +268,7 @@ export function HowItWorksPage() {
               Staking sUSD
             </h2>
             <p className="text-white/65 leading-relaxed mb-5">
-              Lock sUSD and earn a fixed APR in USDC. Longer locks earn a higher rate. Rewards accrue every second and can be
+              Lock sUSD and earn a fixed APR in USDG. Longer locks earn a higher rate. Rewards accrue every second and can be
               claimed any time; the sUSD unlocks when its lock ends.
               {!isStakingDeployed() && ' Staking opens soon.'}
             </p>
@@ -289,13 +287,13 @@ export function HowItWorksPage() {
           </div>
           <div className="grid gap-4">
             <Card title="Where rewards come from">
-              The vault itself holds USDC and earns nothing. Staking rewards come from a USDC reward pool the team funds. When
+              The vault itself holds USDG and earns nothing. Staking rewards come from a USDG reward pool the team funds. When
               you stake, your full reward for the lock is reserved from that pool, so a stake is only accepted if it is fully
               paid for. If the pool runs low, new stakes have to wait until it is topped up.
             </Card>
             <Card title="What the owner can and cannot do">
               The owner can pause new deposits or new stakes and top up the reward pool. The owner cannot mint sUSD, cannot
-              move users’ USDC, and cannot touch staked sUSD or USDC reserved for stakers’ rewards.
+              move users’ USDG, and cannot touch staked sUSD or USDG reserved for stakers’ rewards.
             </Card>
           </div>
         </section>
@@ -305,7 +303,7 @@ export function HowItWorksPage() {
             <ShieldCheck className="w-6 h-6" /> Verify it yourself
           </h2>
           <p className="text-black/65 leading-relaxed mb-4 max-w-2xl">
-            Backing is public. Compare the USDC held by the contract with the sUSD supply on the Elysium explorer, or open
+            Backing is public. Compare the USDG held by the contract with the sUSD supply on the Robinhood Chain explorer, or open
             the app to see both numbers live.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
@@ -315,7 +313,7 @@ export function HowItWorksPage() {
               </a>
             )}
             <a href={explorerAddress(ELYSIUM_MAINNET.usdcAddress)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-black/70">
-              USDC on Elysium <ExternalLink className="w-3.5 h-3.5" />
+              USDG on Robinhood Chain <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </section>
@@ -323,7 +321,7 @@ export function HowItWorksPage() {
         <section className="rounded-2xl bg-amber-50 border border-amber-200/70 p-6 mb-12">
           <h2 className="text-lg font-medium mb-1.5">Risks</h2>
           <p className="text-[15px] text-black/70 leading-relaxed">
-            Smart contract bugs, issues with USDC, and issues with the Elysium network or its bridge to HyperEVM could cause
+            Smart contract bugs, issues with USDG or its issuer Paxos, and issues with Robinhood Chain or its bridges could cause
             losses. The contracts have not been independently audited yet. Only deposit what you can afford to lose.
           </p>
         </section>
@@ -339,11 +337,11 @@ export function HowItWorksPage() {
 export function CommercePage() {
   const solv = isSolvDeployed() ? ELYSIUM_MAINNET.solvContract : 'Coming soon';
   const rows: [string, string][] = [
-    ['Network', `Elysium · chain ${ELYSIUM_MAINNET.chainIdDecimal}`],
+    ['Network', `Robinhood Chain · chain ${ELYSIUM_MAINNET.chainIdDecimal}`],
     ['RPC', ELYSIUM_MAINNET.rpcUrl],
     ['sUSD contract', solv],
-    ['Backing asset', `USDC ${ELYSIUM_MAINNET.usdcAddress}`],
-    ['Decimals', 'Same as USDC (6)'],
+    ['Backing asset', `USDG ${ELYSIUM_MAINNET.usdcAddress}`],
+    ['Decimals', 'Same as USDG (6)'],
   ];
 
   return (
@@ -351,18 +349,18 @@ export function CommercePage() {
       <div className="max-w-5xl mx-auto">
         <PageTitle
           title="sUSD for apps and businesses"
-          lead="sUSD is a plain ERC-20 on Elysium, so any app, merchant or treasury can accept, hold and pay it out with standard EVM tooling. No SDK or API key needed."
+          lead="sUSD is a plain ERC-20 on Robinhood Chain, so any app, merchant or treasury can accept, hold and pay it out with standard EVM tooling. No SDK or API key needed."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
           <Card title="Fast settlement" dark>
-            Payments settle in Elysium blocks of about 100 ms, with gas paid in HYPE, usually a fraction of a cent.
+            Payments confirm on Robinhood Chain in seconds, with gas paid in ETH, usually a small amount.
           </Card>
           <Card title="Always redeemable" dark>
-            Anyone holding sUSD can turn it back into the same amount of USDC at the contract, at any time.
+            Anyone holding sUSD can turn it back into the same amount of USDG at the contract, at any time.
           </Card>
           <Card title="Transparent backing" dark>
-            The USDC behind every sUSD sits in a public contract, so your users can check it themselves.
+            The USDG behind every sUSD sits in a public contract, so your users can check it themselves.
           </Card>
         </div>
 
@@ -392,11 +390,11 @@ transfer(address to, uint256 amount)
 // accept a payment (after the payer approves)
 transferFrom(address from, address to, uint256 amount)
 
-// let a user cash out to USDC
+// let a user cash out to USDG
 redeem(uint256 amount)        // to the caller
 redeemTo(uint256 amount, address receiver)
 
-// mint sUSD from USDC (approve USDC first)
+// mint sUSD from USDG (approve USDG first)
 deposit(uint256 amount)
 depositTo(uint256 amount, address receiver)`}
             </pre>

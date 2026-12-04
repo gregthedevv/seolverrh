@@ -15,7 +15,7 @@ export type ActivityKind = 'deposit' | 'redeem' | 'send' | 'receive' | 'stake' |
 export interface Activity {
   kind: ActivityKind;
   account: string; // the user the event is about
-  amount: bigint; // sUSD or USDC units (same decimals)
+  amount: bigint; // sUSD or USDG units (same decimals)
   hash: string;
   block: number;
   logIndex: number;

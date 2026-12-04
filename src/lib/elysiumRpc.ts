@@ -1,22 +1,24 @@
-// On-chain helpers for sUSD on Kinetiq's Elysium mainnet.
-// Network facts: chain 99901 (0x1863d), HYPE gas, settles to HyperEVM (999).
-// Canonical USDC address is from https://elysium.kinetiq.xyz/docs/contract-addresses
+// On-chain helpers for sUSD on Robinhood Chain mainnet.
+// Network facts: chain 4663 (0x1237), ETH gas, Arbitrum Orbit L2 settling to Ethereum.
+// USDG (backing asset) address is from https://docs.robinhood.com/chain/contracts
+// Note: the constant keeps its historical name ELYSIUM_MAINNET; it now describes Robinhood Chain.
 
 export const ELYSIUM_MAINNET = {
-  chainIdDecimal: 99901,
-  chainIdHex: '0x1863d',
-  chainName: 'Elysium',
+  chainIdDecimal: 4663,
+  chainIdHex: '0x1237',
+  chainName: 'Robinhood Chain',
   nativeCurrency: {
-    name: 'HYPE',
-    symbol: 'HYPE',
+    name: 'Ether',
+    symbol: 'ETH',
     decimals: 18,
   },
   rpcUrl:
     (import.meta.env.VITE_ELYSIUM_RPC_URL as string | undefined)?.trim() ||
-    'https://rpc.elysium.kinetiq.xyz',
-  explorerUrl: 'https://elysium.kinetiq.xyz',
-  settlementChain: 'HyperEVM (Chain ID 999)',
-  usdcAddress: '0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65',
+    'https://rpc.mainnet.chain.robinhood.com',
+  explorerUrl: 'https://robinhoodchain.blockscout.com',
+  settlementChain: 'Ethereum (Chain ID 1)',
+  // USDG (Global Dollar, Paxos), 6 decimals. Field name kept for compatibility.
+  usdcAddress: '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168',
   solvContract:
     (import.meta.env.VITE_USD_SOLV_CONTRACT as string | undefined)?.trim() || '',
   stakingContract:
@@ -150,7 +152,7 @@ export const isUsingWalletConnect = () => externalProvider !== null;
 export const getInjectedProvider = (): Eip1193Provider | undefined =>
   externalProvider ?? (window as unknown as { ethereum?: Eip1193Provider }).ethereum;
 
-// When the connected wallet is on Elysium, reads can fall back to it if the
+// When the connected wallet is on Robinhood Chain, reads can fall back to it if the
 // public RPC is unreachable or rate-limited.
 let fallbackProvider: Eip1193Provider | null = null;
 export function setReadFallback(provider: Eip1193Provider | null) {
@@ -189,12 +191,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 class RpcHttpError extends Error {
   constructor(public status: number) {
-    super(status === 429 ? 'The Elysium RPC is busy (rate limited). Please try again in a moment.' : `Elysium RPC HTTP ${status}`);
+    super(status === 429 ? 'The Robinhood Chain RPC is busy (rate limited). Please try again in a moment.' : `Robinhood Chain RPC HTTP ${status}`);
   }
 }
 
 async function postWithRetry(body: unknown): Promise<unknown> {
-  let lastErr: Error = new Error('Elysium RPC unreachable');
+  let lastErr: Error = new Error('Robinhood Chain RPC unreachable');
   for (let attempt = 0; attempt <= RETRY_DELAYS.length; attempt++) {
     try {
       const response = await fetch(ELYSIUM_MAINNET.rpcUrl, {
@@ -223,17 +225,17 @@ type RpcReply = { id?: number; result?: unknown; error?: { message?: string } };
 const isRateLimit = (msg?: string) => !!msg && /rate.?limit|too many requests|429/i.test(msg);
 
 function settle(p: Pending, reply: RpcReply | undefined) {
-  if (!reply) return p.reject(new Error('Empty response from Elysium RPC'));
+  if (!reply) return p.reject(new Error('Empty response from Robinhood Chain RPC'));
   if (reply.error) {
-    const msg = reply.error.message || 'Elysium RPC error';
-    if (isRateLimit(msg)) return p.reject(new Error('The Elysium RPC is busy (rate limited). Tap refresh in a moment.'));
+    const msg = reply.error.message || 'Robinhood Chain RPC error';
+    if (isRateLimit(msg)) return p.reject(new Error('The Robinhood Chain RPC is busy (rate limited). Tap refresh in a moment.'));
     // A real answer from the node (e.g. revert, range too large): don't
     // retry it through the wallet, the wallet would only hide the reason.
     const err = new Error(msg) as Error & { nodeError?: boolean };
     err.nodeError = true;
     return p.reject(err);
   }
-  if (reply.result === undefined) return p.reject(new Error('Empty response from Elysium RPC'));
+  if (reply.result === undefined) return p.reject(new Error('Empty response from Robinhood Chain RPC'));
   p.resolve(reply.result);
 }
 
@@ -273,7 +275,7 @@ async function sendBatch(items: Pending[]) {
 }
 
 // ---- Multicall3: many eth_calls -> one eth_call
-// Canonical Multicall3 on Elysium (elysium.kinetiq.xyz/docs/contract-addresses).
+// Standard Multicall3 address. If it is missing or fails on this chain, calls fall back to plain batches.
 const MULTICALL3 = '0xcA11bde05977b3631167028862bE2a173976CA11';
 let multicallBroken = false;
 

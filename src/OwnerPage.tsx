@@ -83,7 +83,7 @@ export default function OwnerPage() {
   const send = async (to: string, data: string, label: string) => {
     const eth = getInjectedProvider();
     if (!eth || !account) throw new Error('Connect the owner wallet first.');
-    if ((await eth.request({ method: 'eth_chainId' })) !== ELYSIUM_MAINNET.chainIdHex) throw new Error('Switch your wallet to Elysium.');
+    if ((await eth.request({ method: 'eth_chainId' })) !== ELYSIUM_MAINNET.chainIdHex) throw new Error('Switch your wallet to Robinhood Chain.');
     setBusy(`${label}: confirm in wallet…`);
     const hash = (await eth.request({ method: 'eth_sendTransaction', params: [{ from: account, to, data }] })) as string;
     setLastTx(hash);
@@ -121,13 +121,13 @@ export default function OwnerPage() {
   const fund = () =>
     run(async () => {
       const amt = parseUnits(fundAmt, d);
-      if (walletUsdc !== null && amt > walletUsdc) throw new Error('Not enough USDC in this wallet.');
+      if (walletUsdc !== null && amt > walletUsdc) throw new Error('Not enough USDG in this wallet.');
       const st = ELYSIUM_MAINNET.stakingContract;
       const allowance = await ethCall(ELYSIUM_MAINNET.usdcAddress, encode.allowance(account!, st));
-      if (allowance < amt) await send(ELYSIUM_MAINNET.usdcAddress, encode.approve(st, amt), 'Step 1/2 · Approve USDC');
+      if (allowance < amt) await send(ELYSIUM_MAINNET.usdcAddress, encode.approve(st, amt), 'Step 1/2 · Approve USDG');
       await send(st, encode.fundRewards(amt), allowance < amt ? 'Step 2/2 · Fund pool' : 'Fund pool');
       setFundAmt('');
-      return `Added ${formatUnits(amt, d)} USDC to the reward pool.`;
+      return `Added ${formatUnits(amt, d)} USDG to the reward pool.`;
     });
 
   const withdraw = () =>
@@ -136,7 +136,7 @@ export default function OwnerPage() {
       if (staking && amt > staking.availableRewards) throw new Error('That is more than the unreserved pool.');
       await send(ELYSIUM_MAINNET.stakingContract, encode.withdrawUnreserved(account!, amt), 'Withdraw unreserved');
       setWithdrawAmt('');
-      return `Withdrew ${formatUnits(amt, d)} USDC of unreserved rewards to your wallet.`;
+      return `Withdrew ${formatUnits(amt, d)} USDG of unreserved rewards to your wallet.`;
     });
 
   const Stat = ({ label, value }: { label: string; value: string }) => (
@@ -165,7 +165,7 @@ export default function OwnerPage() {
                   {vaultOwner || stakingOwner
                     ? `Owner of ${[vaultOwner && 'sUSD', stakingOwner && 'staking'].filter(Boolean).join(' and ')}`
                     : 'Not the owner: read-only'}
-                  {walletUsdc !== null ? ` · ${formatUnits(walletUsdc, d, 2)} USDC in wallet` : ''}
+                  {walletUsdc !== null ? ` · ${formatUnits(walletUsdc, d, 2)} USDG in wallet` : ''}
                 </p>
               </>
             ) : (
@@ -208,7 +208,7 @@ export default function OwnerPage() {
             </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
-            <Stat label="USDC held" value={vault ? formatUnits(vault.totalAssets, d, 2) : '—'} />
+            <Stat label="USDG held" value={vault ? formatUnits(vault.totalAssets, d, 2) : '—'} />
             <Stat label="sUSD supply" value={vault ? formatUnits(vault.totalSupply, d, 2) : '—'} />
             <Stat label="Owner" value={owners.vault ? short(owners.vault) : '—'} />
           </div>
@@ -235,27 +235,27 @@ export default function OwnerPage() {
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
                 <Stat label="sUSD staked" value={staking ? formatUnits(staking.totalStaked, d, 2) : '—'} />
-                <Stat label="Reserved for stakers" value={staking ? `${formatUnits(staking.totalRewardDebt, d, 2)} USDC` : '—'} />
-                <Stat label="Unreserved pool" value={staking ? `${formatUnits(staking.availableRewards, d, 2)} USDC` : '—'} />
+                <Stat label="Reserved for stakers" value={staking ? `${formatUnits(staking.totalRewardDebt, d, 2)} USDG` : '—'} />
+                <Stat label="Unreserved pool" value={staking ? `${formatUnits(staking.availableRewards, d, 2)} USDG` : '—'} />
                 <Stat label="Owner" value={owners.staking ? short(owners.staking) : '—'} />
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2 mb-5">
                 <div>
                   <p className="text-sm font-medium mb-1">Fund reward pool</p>
-                  <p className="text-xs text-black/55 mb-2">Approve, then send USDC from your wallet into the pool.</p>
+                  <p className="text-xs text-black/55 mb-2">Approve, then send USDG from your wallet into the pool.</p>
                   <div className="flex gap-2">
-                    <input className={input} inputMode="decimal" placeholder="USDC" value={fundAmt} onChange={(e) => setFundAmt(e.target.value)} aria-label="USDC to fund" />
+                    <input className={input} inputMode="decimal" placeholder="USDG" value={fundAmt} onChange={(e) => setFundAmt(e.target.value)} aria-label="USDG to fund" />
                     <button type="button" onClick={fund} disabled={!account || !!busy || !fundAmt} className={btn}>
                       Fund
                     </button>
                   </div>
                 </div>
                 <div>
-                  <p className="text-sm font-medium mb-1">Withdraw unreserved USDC</p>
-                  <p className="text-xs text-black/55 mb-2">Only USDC not promised to stakers can leave.</p>
+                  <p className="text-sm font-medium mb-1">Withdraw unreserved USDG</p>
+                  <p className="text-xs text-black/55 mb-2">Only USDG not promised to stakers can leave.</p>
                   <div className="flex gap-2">
-                    <input className={input} inputMode="decimal" placeholder="USDC" value={withdrawAmt} onChange={(e) => setWithdrawAmt(e.target.value)} aria-label="USDC to withdraw" />
+                    <input className={input} inputMode="decimal" placeholder="USDG" value={withdrawAmt} onChange={(e) => setWithdrawAmt(e.target.value)} aria-label="USDG to withdraw" />
                     <button type="button" onClick={withdraw} disabled={!stakingOwner || !!busy || !withdrawAmt} className={btn}>
                       Withdraw
                     </button>
@@ -272,7 +272,7 @@ export default function OwnerPage() {
         </section>
 
         <p className="text-xs text-black/45 mt-6">
-          Tip: move ownership to a Safe multisig on Elysium so a single lost phone can’t control the contracts.
+          Tip: move ownership to a Safe multisig on Robinhood Chain so a single lost phone can’t control the contracts.
         </p>
       </div>
     </PageShell>

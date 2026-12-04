@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Decorative lavender sprigs for the "Backed 1:1 by USDC" card.
+// Decorative lavender sprigs for the "Backed 1:1 by USDG" card.
 // Pure SVG, deterministic layout, gentle sway animation.
 
 interface Sprig {

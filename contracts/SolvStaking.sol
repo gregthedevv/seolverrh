@@ -79,7 +79,7 @@ contract SolvStaking {
     }
 
     /// @param susd  USD Solv (sUSD) contract address
-    /// @param usdc  Canonical USDC on Elysium: 0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65
+    /// @param usdc  Canonical USDC on Robinhood Chain: 0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65
     constructor(address susd, address usdc) {
         require(susd.code.length > 0 && usdc.code.length > 0, "Staking: bad token");
         require(susd != usdc, "Staking: same token");

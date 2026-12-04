@@ -1,7 +1,6 @@
 import React from 'react';
 import { LogoIcon } from './LogoIcon';
 import { XIcon, X_URL } from './XIcon';
-import { ContractAddress } from './ContractAddress';
 import type { ModalView } from './Navbar';
 import { ELYSIUM_MAINNET } from '../lib/elysiumRpc';
 import { routeHref } from '../lib/appUrl';
@@ -20,7 +19,7 @@ export function Footer({ onOpenModal }: FooterProps) {
             SOLVER
           </span>
           <span className="text-sm text-black/50">
-            · sUSD on Elysium Mainnet
+            · sUSD on Robinhood Chain
           </span>
         </div>
 
@@ -43,9 +42,8 @@ export function Footer({ onOpenModal }: FooterProps) {
             rel="noreferrer"
             className="hover:text-black transition-colors duration-200 whitespace-nowrap"
           >
-            Elysium Explorer
+            Explorer
           </a>
-          <ContractAddress variant="footer" />
           <a
             href={X_URL}
             target="_blank"

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { SLVR_CA } from './components/ContractAddress';
 import { ExternalLink, RefreshCw } from 'lucide-react';
 import { PageShell, PageTitle } from './AppPage';
 import { fetchGlobalActivity, type GlobalActivity } from './lib/activity';
@@ -59,7 +58,7 @@ export default function StatsPage() {
   const fmt = (v: bigint | undefined, digits = 2) => (v === undefined ? '—' : formatUnits(v, d, digits));
 
   const tiles: { label: string; value: string; unit?: string; note?: string; accent?: boolean }[] = [
-    { label: 'USDC held (TVL)', value: fmt(vault?.totalAssets), unit: 'USDC', accent: true },
+    { label: 'USDG held (TVL)', value: fmt(vault?.totalAssets), unit: 'USDG', accent: true },
     { label: 'sUSD supply', value: fmt(vault?.totalSupply), unit: 'sUSD' },
     {
       label: 'Backing ratio',
@@ -80,21 +79,21 @@ export default function StatsPage() {
     {
       label: 'Rewards reserved for stakers',
       value: staking ? fmt(staking.totalRewardDebt) : '—',
-      unit: staking ? 'USDC' : undefined,
+      unit: staking ? 'USDG' : undefined,
       note: staking ? 'Owed to current stakers, held in the contract' : undefined,
     },
     {
       label: 'Reward pool for new stakes',
       value: staking ? fmt(staking.availableRewards) : '—',
-      unit: staking ? 'USDC' : undefined,
-      note: staking ? (staking.stakingPaused ? 'New stakes paused' : 'Unreserved USDC') : undefined,
+      unit: staking ? 'USDG' : undefined,
+      note: staking ? (staking.stakingPaused ? 'New stakes paused' : 'Unreserved USDG') : undefined,
     },
   ];
 
   return (
     <PageShell active="stats">
       <div className="max-w-5xl mx-auto">
-        <PageTitle title="SOLVER stats" lead="Live numbers read straight from the contracts on Elysium. Nothing here is self-reported." />
+        <PageTitle title="SOLVER stats" lead="Live numbers read straight from the contracts on Robinhood Chain. Nothing here is self-reported." />
 
         {!isSolvDeployed() ? (
           <p className="rounded-2xl bg-white border border-black/10 p-6 text-black/65">The sUSD contract is not live yet.</p>
@@ -156,8 +155,7 @@ export default function StatsPage() {
                 {[
                   ['sUSD (on-chain name “USD Solv”)', ELYSIUM_MAINNET.solvContract],
                   ...(isStakingDeployed() ? [['sUSD staking', ELYSIUM_MAINNET.stakingContract]] : []),
-                  ['SLVR token', SLVR_CA],
-                  ['USDC (backing asset)', ELYSIUM_MAINNET.usdcAddress],
+                  ['USDG (backing asset)', ELYSIUM_MAINNET.usdcAddress],
                 ].map(([label, addr]) => (
                   <li key={label} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                     <span className="text-black/60">{label}</span>

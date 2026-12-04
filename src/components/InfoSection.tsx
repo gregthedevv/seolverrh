@@ -33,8 +33,8 @@ export function InfoSection({ onOpenModal }: InfoSectionProps) {
           </div>
 
           <p className="text-black/70 text-2xl md:text-3xl leading-relaxed">
-            sUSD is a dollar token on Kinetiq’s Elysium network, backed 1:1
-            by USDC held in a public smart contract that anyone can verify
+            sUSD is a dollar token on Robinhood Chain, backed 1:1
+            by USDG held in a public smart contract that anyone can verify
           </p>
         </div>
 
@@ -51,11 +51,11 @@ export function InfoSection({ onOpenModal }: InfoSectionProps) {
                 className="text-black text-2xl font-medium leading-snug"
                 style={{ letterSpacing: '-0.02em' }}
               >
-                Backed 1:1 by USDC
+                Backed 1:1 by USDG
               </h3>
               <p className="text-black/70 text-base max-w-[58%] sm:max-w-xs">
-                Every sUSD is minted only against USDC deposited in the
-                contract, and the balance is public on the Elysium explorer
+                Every sUSD is minted only against USDG deposited in the
+                contract, and the balance is public on the Robinhood Chain explorer
               </p>
             </div>
           </div>
@@ -70,7 +70,7 @@ export function InfoSection({ onOpenModal }: InfoSectionProps) {
               always pegged
             </h3>
             <p className="text-white/60 text-base">
-              Redeem sUSD for USDC whenever you want. No lockups, no waiting,
+              Redeem sUSD for USDG whenever you want. No lockups, no waiting,
               and redemptions can’t be paused
             </p>
           </div>
@@ -86,7 +86,7 @@ export function InfoSection({ onOpenModal }: InfoSectionProps) {
             </h3>
             <p className="text-white/60 text-base">
               Deposits and redemptions run straight from your wallet to the
-              contract. You only pay HYPE gas
+              contract. You only pay ETH gas
             </p>
           </div>
         </div>

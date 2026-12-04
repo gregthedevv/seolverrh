@@ -20,7 +20,7 @@ export function UseCasesSection({ onOpenModal }: UseCasesSectionProps) {
             Use modes
           </h2>
           <p className="text-black/60 text-base leading-relaxed max-w-sm">
-            sUSD powers a wide range of modes on Elysium for builders,
+            sUSD powers a wide range of modes on Robinhood Chain for builders,
             companies and treasuries that want a simple, verifiable dollar
             token with fast settlement
           </p>
@@ -44,8 +44,8 @@ export function UseCasesSection({ onOpenModal }: UseCasesSectionProps) {
               Commerce
             </h3>
             <p className="text-black/70 text-base max-w-md mb-8">
-              Accept and pay out sUSD, a USDC-backed dollar token with
-              ~100 ms Elysium settlement and redemption to USDC at any time.
+              Accept and pay out sUSD, a USDG-backed dollar token with
+              fast Robinhood Chain settlement and redemption to USDG at any time.
             </p>
             <a
               href={routeHref('commerce')}

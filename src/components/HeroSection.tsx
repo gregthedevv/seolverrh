@@ -1,5 +1,4 @@
 import React from 'react';
-import { ContractAddress } from './ContractAddress';
 import { ArrowRight } from 'lucide-react';
 import type { ModalView } from './Navbar';
 import { LogoAnimation } from './LogoAnimation';
@@ -21,10 +20,10 @@ const FACT_STYLE: React.CSSProperties = {
 };
 
 const HERO_BRANDS: BrandItem[] = [
-  'USDC-backed 1:1',
+  'USDG-backed 1:1',
   'Redeem any time',
   'No protocol fees',
-  '~100 ms blocks',
+  'ETH gas',
   'Non-custodial',
   'Open source',
 ].map((name) => ({ name, style: FACT_STYLE }));
@@ -49,20 +48,20 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
 
         <div className="relative z-10 flex flex-col items-start justify-start h-full p-8 sm:p-12 pt-20 sm:pt-28 lg:pt-36">
           <h1
-            className="text-black text-5xl md:text-6xl font-medium leading-tight max-w-xl mb-4"
+            className="text-black text-[40px] sm:text-5xl md:text-6xl font-medium leading-tight max-w-xl mb-4"
             style={{ letterSpacing: '-0.04em' }}
           >
             Your Dollar,
             <br />
-            On Elysium
+            On Robinhood Chain
           </h1>
 
           <p
             className="text-black/70 text-base md:text-lg max-w-md mb-8 leading-relaxed"
             style={{ fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif" }}
           >
-            A USDC-backed digital dollar on Kinetiq’s Elysium L2. Deposit USDC,
-            get sUSD 1:1, and redeem back to USDC whenever you want.
+            A USDG-backed digital dollar on Robinhood Chain. Deposit USDG,
+            get sUSD 1:1, and redeem back to USDG whenever you want.
           </p>
 
           <a
@@ -75,11 +74,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
             </span>
           </a>
 
-          <div className="mt-5 w-full max-w-full">
-            <ContractAddress />
-          </div>
-
-          <div className="mt-10 md:mt-12 lg:mt-16 w-full max-w-md overflow-hidden">
+          <div className="mt-12 md:mt-16 lg:mt-24 w-full max-w-md overflow-hidden">
             <style>{`
               @keyframes marquee {
                 0% {

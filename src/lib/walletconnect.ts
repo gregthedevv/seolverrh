@@ -35,7 +35,7 @@ async function getProvider(): Promise<WcProvider> {
         showQrModal: false,
         metadata: {
           name: 'SOLVER',
-          description: 'USDC-backed dollar on Elysium',
+          description: 'USDG-backed dollar on Robinhood Chain',
           url: window.location.origin,
           icons: [`${window.location.origin}/apple-touch-icon.png`],
         },

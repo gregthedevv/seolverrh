@@ -36,7 +36,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     const titles: Record<string, string> = {
-      site: 'SOLVER — sUSD on Elysium',
+      site: 'SOLVER — sUSD on Robinhood Chain',
       app: 'App · SOLVER',
       stake: 'Stake · SOLVER',
       stats: 'Stats · SOLVER',

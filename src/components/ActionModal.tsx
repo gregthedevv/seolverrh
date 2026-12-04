@@ -46,19 +46,19 @@ interface ActionModalProps {
 const FAQ_ITEMS = [
   {
     q: 'What backs sUSD?',
-    a: 'Each sUSD is minted only when someone deposits the same amount of canonical USDC on Elysium into the sUSD contract. The USDC stays in the contract, and anyone can check that its balance covers the sUSD supply on the Stats page or the Elysium explorer.',
+    a: 'Each sUSD is minted only when someone deposits the same amount of canonical USDG on Robinhood Chain into the sUSD contract. The USDG stays in the contract, and anyone can check that its balance covers the sUSD supply on the Stats page or the Robinhood Chain explorer.',
   },
   {
-    q: 'Can I get my USDC back at any time?',
-    a: 'Yes. Redeeming burns your sUSD and sends the same amount of USDC to your wallet in the same transaction. Redemptions cannot be paused by anyone, including the contract owner.',
+    q: 'Can I get my USDG back at any time?',
+    a: 'Yes. Redeeming burns your sUSD and sends the same amount of USDG to your wallet in the same transaction. Redemptions cannot be paused by anyone, including the contract owner.',
   },
   {
     q: 'How does staking work?',
-    a: 'Lock sUSD for 30, 90, 180 or 360 days at a fixed APR of 5.6%, 12.6%, 19.3% or 26.2%, paid in USDC. Your full reward is fixed when you stake and accrues every second; claim it any time. Your sUSD unlocks when the lock ends.',
+    a: 'Lock sUSD for 30, 90, 180 or 360 days at a fixed APR of 5.6%, 12.6%, 19.3% or 26.2%, paid in USDG. Your full reward is fixed when you stake and accrues every second; claim it any time. Your sUSD unlocks when the lock ends.',
   },
   {
     q: 'Where do staking rewards come from?',
-    a: 'From a USDC reward pool funded by the SOLVER team. A stake is only accepted if the pool already holds enough unreserved USDC to pay its full reward, and that USDC is then reserved for you. The vault itself does not earn yield.',
+    a: 'From a USDG reward pool funded by the SOLVER team. A stake is only accepted if the pool already holds enough unreserved USDG to pay its full reward, and that USDG is then reserved for you. The vault itself does not earn yield.',
   },
   {
     q: 'Can I unstake early?',
@@ -66,15 +66,15 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What does it cost?',
-    a: 'There are no protocol fees. You only pay Elysium network gas in HYPE, which is typically a small fraction of a cent per transaction.',
+    a: 'There are no protocol fees. You only pay Robinhood Chain network gas in ETH, which is usually a small amount per transaction.',
   },
   {
     q: 'What is SLVR staking?',
-    a: 'A planned option to stake the SLVR token with the same lock periods and APRs. The SLVR token is live; its staking contract is not live yet.',
+    a: 'A planned option to stake the SLVR token with the same lock periods and APRs. The SLVR token and its staking contract are not live yet.',
   },
   {
     q: 'What are the risks?',
-    a: 'Smart contract bugs, issues with USDC itself, and issues with the Elysium network or its bridge to HyperEVM could all cause losses. Elysium mainnet launched on November 9, 2026, and the SOLVER contracts have not been independently audited yet. Only deposit what you can afford to lose.',
+    a: 'Smart contract bugs, issues with USDG or its issuer Paxos, and issues with Robinhood Chain or its bridges could all cause losses. Robinhood Chain mainnet launched on July 1, 2026, and the SOLVER contracts have not been independently audited yet. Only deposit what you can afford to lose.',
   },
 ];
 
@@ -137,7 +137,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
 
   const deployed = isSolvDeployed();
   const stakingLive = isStakingDeployed();
-  const onElysium = chainHex?.toLowerCase() === ELYSIUM_MAINNET.chainIdHex;
+  const onRobinhoodChain = chainHex?.toLowerCase() === ELYSIUM_MAINNET.chainIdHex;
   const decimals = vault?.usdcDecimals ?? 6;
 
   const refresh = useCallback(async () => {
@@ -150,7 +150,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
       if (account && !deployed) tasks.push(fetchHypeBalance(account).then(setHypeOnly));
       await Promise.all(tasks);
     } catch (err) {
-      setError(errMsg(err, 'Could not reach the Elysium RPC.'));
+      setError(errMsg(err, 'Could not reach the Robinhood Chain RPC.'));
     } finally {
       setLoading(false);
     }
@@ -183,8 +183,8 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
   }, []);
 
   useEffect(() => {
-    setReadFallback(onElysium ? getInjectedProvider() ?? null : null);
-  }, [onElysium]);
+    setReadFallback(onRobinhoodChain ? getInjectedProvider() ?? null : null);
+  }, [onRobinhoodChain]);
 
   useEffect(() => {
     refresh();
@@ -239,7 +239,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
     </button>
   );
 
-  const switchToElysium = async () => {
+  const switchToRobinhoodChain = async () => {
     const eth = getInjectedProvider();
     if (!eth) return;
     try {
@@ -274,7 +274,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
       return;
     }
     try {
-      // Step 1: connect the wallet and make sure it is on Elysium.
+      // Step 1: connect the wallet and make sure it is on Robinhood Chain.
       setBusy('Step 1/2 · Connect in wallet…');
       let eth: Eip1193Provider;
       let addr: string | undefined;
@@ -304,13 +304,13 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
       if (!addr) throw new Error('No account was approved.');
       const c = String(await eth.request({ method: 'eth_chainId' })).toLowerCase();
       setChainHex(c);
-      if (c !== ELYSIUM_MAINNET.chainIdHex) await switchToElysium();
+      if (c !== ELYSIUM_MAINNET.chainIdHex) await switchToRobinhoodChain();
 
       // Step 2: sign a free message to confirm you control this wallet.
       setBusy('Step 2/2 · Sign in wallet…');
       const message = [
         'SOLVER sign-in',
-        `Network: Elysium (chain ${ELYSIUM_MAINNET.chainIdDecimal})`,
+        `Network: Robinhood Chain (chain ${ELYSIUM_MAINNET.chainIdDecimal})`,
         `Address: ${addr}`,
         `Nonce: ${randomNonce()}`,
         `Issued at: ${new Date().toISOString()}`,
@@ -365,11 +365,11 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
     setError('');
     setNotice('');
     if (!account) return connect();
-    if (!onElysium) {
+    if (!onRobinhoodChain) {
       try {
-        await switchToElysium();
+        await switchToRobinhoodChain();
       } catch (err) {
-        setError(errMsg(err, 'Switch your wallet to Elysium first.'));
+        setError(errMsg(err, 'Switch your wallet to Robinhood Chain first.'));
       }
       return;
     }
@@ -381,16 +381,16 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
 
       if (tab === 'deposit') {
         if (vault.depositsPaused) throw new Error('Deposits are paused right now. Redemptions still work.');
-        if (amt > acct.usdc) throw new Error('Not enough USDC in this wallet.');
+        if (amt > acct.usdc) throw new Error('Not enough USDG in this wallet.');
         if (acct.usdcAllowance < amt) {
-          await sendTx(ELYSIUM_MAINNET.usdcAddress, encode.approve(vaultAddr, amt), 'Step 1/2 · Approve USDC');
+          await sendTx(ELYSIUM_MAINNET.usdcAddress, encode.approve(vaultAddr, amt), 'Step 1/2 · Approve USDG');
         }
         await sendTx(vaultAddr, encode.deposit(amt), acct.usdcAllowance < amt ? 'Step 2/2 · Deposit' : 'Deposit');
-        setNotice(`Deposited ${formatUnits(amt, decimals)} USDC and received ${formatUnits(amt, decimals)} sUSD.`);
+        setNotice(`Deposited ${formatUnits(amt, decimals)} USDG and received ${formatUnits(amt, decimals)} sUSD.`);
       } else if (tab === 'redeem') {
         if (amt > acct.susd) throw new Error('Not enough sUSD in this wallet.');
         await sendTx(vaultAddr, encode.redeem(amt), 'Redeem');
-        setNotice(`Redeemed ${formatUnits(amt, decimals)} sUSD for ${formatUnits(amt, decimals)} USDC.`);
+        setNotice(`Redeemed ${formatUnits(amt, decimals)} sUSD for ${formatUnits(amt, decimals)} USDG.`);
       } else if (tab === 'stake') {
         if (!stakingLive || !staking) throw new Error('Staking is not live yet.');
         if (staking.stakingPaused) throw new Error('New stakes are paused right now.');
@@ -399,7 +399,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
         if (reward === 0n) throw new Error('Amount is too small to earn any reward.');
         if (reward > staking.availableRewards)
           throw new Error(
-            `The reward pool can only cover ${formatUnits(staking.availableRewards, decimals, 2)} USDC of new rewards right now. Try a smaller amount or a shorter lock.`
+            `The reward pool can only cover ${formatUnits(staking.availableRewards, decimals, 2)} USDG of new rewards right now. Try a smaller amount or a shorter lock.`
           );
         const st = ELYSIUM_MAINNET.stakingContract;
         const needsApprove = staking.susdAllowance < amt;
@@ -408,7 +408,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
         }
         await sendTx(st, encode.stake(amt, tier), needsApprove ? 'Step 2/2 · Stake' : 'Stake');
         const t = STAKE_TIERS[tier];
-        setNotice(`Staked ${formatUnits(amt, decimals)} sUSD for ${t.label} at ${formatApr(t.aprBps)} APR. You will earn ${formatUnits(reward, decimals, 4)} USDC.`);
+        setNotice(`Staked ${formatUnits(amt, decimals)} sUSD for ${t.label} at ${formatApr(t.aprBps)} APR. You will earn ${formatUnits(reward, decimals, 4)} USDG.`);
       } else {
         const to = recipient.trim();
         if (!isValidEvmAddress(to)) throw new Error('Enter a valid 0x recipient address.');
@@ -432,7 +432,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
     setError('');
     setNotice('');
     try {
-      if (!onElysium) await switchToElysium();
+      if (!onRobinhoodChain) await switchToRobinhoodChain();
       await sendTx(ELYSIUM_MAINNET.stakingContract, data, label);
       setNotice(done);
       await refresh();
@@ -468,7 +468,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
     } catch {
       amt = null;
     }
-    const earn = amt ? `You earn ${formatUnits(quoteReward(amt, tier), decimals, 4)} USDC over ${t.days} days. ` : '';
+    const earn = amt ? `You earn ${formatUnits(quoteReward(amt, tier), decimals, 4)} USDG over ${t.days} days. ` : '';
     return `${earn}Locked until ${until}. Rewards accrue every second and can be claimed any time; the sUSD unlocks after ${t.days} days.`;
   })();
 
@@ -479,14 +479,14 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
 
   const buttonLabel = !account
     ? 'Connect wallet'
-    : !onElysium
-    ? 'Switch to Elysium'
+    : !onRobinhoodChain
+    ? 'Switch to Robinhood Chain'
     : busy
     ? busy
     : tab === 'deposit'
-    ? 'Deposit USDC'
+    ? 'Deposit USDG'
     : tab === 'redeem'
-    ? 'Redeem to USDC'
+    ? 'Redeem to USDG'
     : tab === 'stake'
     ? `Stake for ${STAKE_TIERS[tier].label}`
     : 'Send sUSD';
@@ -508,7 +508,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium bg-[#F5F5F5] px-4 py-2 rounded-full tabular-nums hover:bg-black/5"
               >
-                <span className={`w-2 h-2 rounded-full ${onElysium ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+                <span className={`w-2 h-2 rounded-full ${onRobinhoodChain ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                 {formatAddress(account)}
               </a>
               <button
@@ -606,21 +606,21 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
           </div>
         )}
 
-        {account && !onElysium && (
+        {account && !onRobinhoodChain && (
           <button
             type="button"
-            onClick={() => switchToElysium().catch((err) => setError(errMsg(err, 'Could not switch network.')))}
+            onClick={() => switchToRobinhoodChain().catch((err) => setError(errMsg(err, 'Could not switch network.')))}
             className="mt-3 w-full rounded-xl bg-amber-50 text-amber-900 text-xs font-medium px-4 py-2.5 text-left cursor-pointer hover:bg-amber-100"
           >
-            Your wallet is on another network. Tap to switch to Elysium (chain {ELYSIUM_MAINNET.chainIdDecimal}).
+            Your wallet is on another network. Tap to switch to Robinhood Chain (chain {ELYSIUM_MAINNET.chainIdDecimal}).
           </button>
         )}
 
         {account && (
           <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-black/10 text-xs">
             {[
-              ['HYPE', hype !== null ? formatUnits(hype, 18, 4) : '—'],
-              ['USDC', acct ? formatUnits(acct.usdc, decimals, 2) : '—'],
+              ['ETH', hype !== null ? formatUnits(hype, 18, 4) : '—'],
+              ['USDG', acct ? formatUnits(acct.usdc, decimals, 2) : '—'],
               ['sUSD', acct ? formatUnits(acct.susd, decimals, 2) : '—'],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-[#F5F5F5] px-3 py-2.5">
@@ -637,7 +637,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
               const eth = getInjectedProvider();
               if (!eth) return;
               try {
-                if (!onElysium) await switchToElysium();
+                if (!onRobinhoodChain) await switchToRobinhoodChain();
                 if (await addSusdToWallet(eth, decimals)) setNotice('sUSD added to your wallet.');
               } catch (err) {
                 setError(errMsg(err, 'Your wallet could not add sUSD. Add it manually with the contract address.'));
@@ -664,52 +664,53 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
             className="flex items-center justify-between gap-3 p-5 cursor-pointer list-none"
           >
             <span>
-              <span className="block text-sm font-medium">New to Elysium? Get set up</span>
-              <span className="block text-xs text-black/55">You need HYPE for gas and USDC on Elysium to deposit.</span>
+              <span className="block text-sm font-medium">New to Robinhood Chain? Get set up</span>
+              <span className="block text-xs text-black/55">You need ETH for gas and USDG on Robinhood Chain to deposit.</span>
             </span>
             <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-open:rotate-90" />
           </summary>
           <ol className="px-5 pb-4 space-y-3 text-sm">
             {[
               {
-                t: 'Add the Elysium network',
+                t: 'Add the Robinhood Chain network',
                 d: (
                   <>
-                    Chain ID {ELYSIUM_MAINNET.chainIdDecimal}, gas token HYPE.{' '}
+                    Chain ID {ELYSIUM_MAINNET.chainIdDecimal}, gas token ETH.{' '}
                     {getInjectedProvider() && (
                       <button
                         type="button"
-                        onClick={() => switchToElysium().catch((err) => setError(errMsg(err, 'Could not add Elysium.')))}
+                        onClick={() => switchToRobinhoodChain().catch((err) => setError(errMsg(err, 'Could not add Robinhood Chain.')))}
                         className="font-medium underline underline-offset-2 cursor-pointer"
                       >
-                        {onElysium ? 'Added ✓' : 'Add to wallet'}
+                        {onRobinhoodChain ? 'Added ✓' : 'Add to wallet'}
                       </button>
                     )}
                   </>
                 ),
               },
               {
-                t: 'Get HYPE for gas',
+                t: 'Get ETH for gas',
                 d: (
                   <>
-                    HYPE moves 1:1 from HyperEVM to Elysium through Kinetiq’s official bridge. A little is enough: a
-                    deposit costs a tiny fraction of a cent.
+                    Bridge ETH from Ethereum with the Arbitrum canonical bridge, or use a partner route from Robinhood’s
+                    bridging docs. A little is enough for many transactions.
                   </>
                 ),
               },
               {
-                t: 'Bring USDC to Elysium',
+                t: 'Get USDG on Robinhood Chain',
                 d: (
                   <>
-                    Bridge USDC from HyperEVM with the same official bridge. The canonical Elysium USDC is{' '}
+                    Bridge stablecoins through a route from Robinhood’s docs (they usually arrive as USDG), or swap for
+                    USDG on Robinhood Chain. The official USDG is{' '}
                     <a href={explorerAddress(ELYSIUM_MAINNET.usdcAddress)} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2 break-all">
                       {formatAddress(ELYSIUM_MAINNET.usdcAddress)}
                     </a>
-                    ; other “USDC” tokens won’t work here.
+                    ; look-alike “USDG” tokens won’t work here.
                   </>
                 ),
               },
-              { t: 'Deposit', d: <>Come back here, deposit USDC and receive sUSD 1:1.</> },
+              { t: 'Deposit', d: <>Come back here, deposit USDG and receive sUSD 1:1.</> },
             ].map((step, i) => (
               <li key={step.t} className="flex gap-3">
                 <span className="w-6 h-6 shrink-0 rounded-full bg-[#2B2644] text-white text-xs font-medium flex items-center justify-center">{i + 1}</span>
@@ -721,11 +722,11 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
             ))}
           </ol>
           <div className="mx-5 mb-4 rounded-xl bg-amber-50 border border-amber-200/70 px-3.5 py-3 text-xs text-black/70 leading-relaxed">
-            Only use the bridge linked from Kinetiq’s official site{' '}
-            <a href={ELYSIUM_MAINNET.explorerUrl} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2">
-              elysium.kinetiq.xyz
+            Only use bridges listed in{' '}
+            <a href="https://docs.robinhood.com/chain/bridging/" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2">
+              Robinhood’s bridging docs
             </a>
-            . Fake Elysium bridges exist; check the address bar before connecting your wallet.
+            . Fake Robinhood Chain bridges exist; check the address bar before connecting your wallet.
           </div>
         </details>
       )}
@@ -734,9 +735,9 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
         <div className="rounded-2xl bg-[#2B2644] text-white p-6">
           <p className="text-lg font-medium mb-1">Deposits open soon</p>
           <p className="text-sm text-white/65 leading-relaxed">
-            The sUSD contract is not live on Elysium yet. Once it is deployed, you will be able to
-            deposit USDC here and receive sUSD 1:1. You can already connect your wallet and check your
-            HYPE balance.
+            The sUSD contract is not live on Robinhood Chain yet. Once it is deployed, you will be able to
+            deposit USDG here and receive sUSD 1:1. You can already connect your wallet and check your
+            ETH balance.
           </p>
         </div>
       ) : (
@@ -800,7 +801,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
                   type="text"
                   value={recipient}
                   onChange={(e) => setRecipient(e.target.value)}
-                  placeholder="Recipient 0x… address on Elysium"
+                  placeholder="Recipient 0x… address on Robinhood Chain"
                   aria-label="Recipient address"
                   className="w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-base text-white placeholder:text-white/40 focus:outline-none focus:border-white/50"
                 />
@@ -815,7 +816,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
                   aria-label="Amount"
                   className="flex-1 min-w-0 bg-transparent text-2xl font-medium tabular-nums text-white placeholder:text-white/30 focus:outline-none"
                 />
-                <span className="text-white/60 text-sm mr-3">{tab === 'deposit' ? 'USDC' : 'sUSD'}</span>
+                <span className="text-white/60 text-sm mr-3">{tab === 'deposit' ? 'USDG' : 'sUSD'}</span>
                 {maxFor() !== null && (
                   <button
                     type="button"
@@ -827,14 +828,14 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
                 )}
               </div>
               <p className="text-xs text-white/55">
-                {tab === 'deposit' && 'You receive the same amount of sUSD. First deposits ask for a USDC approval, then the deposit.'}
-                {tab === 'redeem' && 'Your sUSD is burned and the same amount of USDC is sent to your wallet.'}
-                {tab === 'send' && 'Sends sUSD to another Elysium address. Transfers cannot be undone.'}
+                {tab === 'deposit' && 'You receive the same amount of sUSD. First deposits ask for a USDG approval, then the deposit.'}
+                {tab === 'redeem' && 'Your sUSD is burned and the same amount of USDG is sent to your wallet.'}
+                {tab === 'send' && 'Sends sUSD to another Robinhood Chain address. Transfers cannot be undone.'}
                 {tab === 'stake' && stakePreview}
               </p>
               <button
                 type="submit"
-                disabled={!!busy || (account !== null && onElysium && !acct) || (tab === 'stake' && !stakingLive)}
+                disabled={!!busy || (account !== null && onRobinhoodChain && !acct) || (tab === 'stake' && !stakingLive)}
                 className="w-full inline-flex items-center justify-center gap-2 bg-white text-black text-base font-medium px-6 py-3 rounded-full hover:bg-white/90 transition-colors cursor-pointer disabled:opacity-60"
               >
                 {busy && <RefreshCw className="w-4 h-4 animate-spin" />}
@@ -869,7 +870,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
             >
               <span>
                 <span className="block text-sm font-medium">Stake your sUSD</span>
-                <span className="block text-xs text-black/55">Lock for 30 to 360 days and earn up to 26.2% APR in USDC.</span>
+                <span className="block text-xs text-black/55">Lock for 30 to 360 days and earn up to 26.2% APR in USDG.</span>
               </span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
@@ -878,7 +879,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
           {tab === 'stake' && !stakingLive && (
             <div className="rounded-2xl bg-white p-5 border border-black/10 text-sm text-black/65">
               Staking opens soon. Once the staking contract is live you can lock sUSD for 30, 90, 180 or 360 days and
-              earn USDC rewards.
+              earn USDG rewards.
             </div>
           )}
 
@@ -887,12 +888,12 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs text-black/55">Rewards to claim</p>
-                  <p className="text-xl font-medium tabular-nums">{formatUnits(staking.earned, decimals, 4)} USDC</p>
+                  <p className="text-xl font-medium tabular-nums">{formatUnits(staking.earned, decimals, 4)} USDG</p>
                 </div>
                 <button
                   type="button"
                   disabled={!!busy || !account || staking.earned === 0n}
-                  onClick={() => stakingAction(encode.getReward(), 'Claim', `Claimed ${formatUnits(staking.earned, decimals, 4)} USDC.`)}
+                  onClick={() => stakingAction(encode.getReward(), 'Claim', `Claimed ${formatUnits(staking.earned, decimals, 4)} USDG.`)}
                   className="bg-black text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-gray-800 cursor-pointer disabled:opacity-40"
                 >
                   Claim
@@ -915,7 +916,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
                             <div className="min-w-0">
                               <p className="text-sm font-medium tabular-nums">{formatUnits(p.amount, decimals, 2)} sUSD</p>
                               <p className="text-black/55">
-                                {t.label} · {formatApr(t.aprBps)} · earns {formatUnits(p.reward, decimals, 2)} USDC ·{' '}
+                                {t.label} · {formatApr(t.aprBps)} · earns {formatUnits(p.reward, decimals, 2)} USDG ·{' '}
                                 {unlocked
                                   ? 'Unlocked'
                                   : `Unlocks ${new Date(p.unlockAt * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`}
@@ -938,7 +939,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
 
               <p className="text-xs text-black/55 mt-4 pt-3 border-t border-black/10">
                 Total staked {formatUnits(staking.totalStaked, decimals, 2)} sUSD · Reward pool available for new stakes{' '}
-                {formatUnits(staking.availableRewards, decimals, 2)} USDC. Every stake’s full reward is reserved in USDC when you
+                {formatUnits(staking.availableRewards, decimals, 2)} USDG. Every stake’s full reward is reserved in USDG when you
                 stake, so the APR is fixed for your lock.
               </p>
             </div>
@@ -963,7 +964,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="rounded-xl bg-[#F5F5F5] px-3 py-2.5">
-                <p className="text-black/55">USDC held</p>
+                <p className="text-black/55">USDG held</p>
                 <p className="text-sm font-medium tabular-nums">{vault ? formatUnits(vault.totalAssets, decimals, 2) : '—'}</p>
               </div>
               <div className="rounded-xl bg-[#F5F5F5] px-3 py-2.5">
@@ -975,8 +976,8 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
               {backed === null
                 ? 'Loading…'
                 : backed
-                ? 'Fully backed: the contract holds at least 1 USDC for every sUSD.'
-                : 'Warning: USDC held is below sUSD supply.'}
+                ? 'Fully backed: the contract holds at least 1 USDG for every sUSD.'
+                : 'Warning: USDG held is below sUSD supply.'}
               {vault?.depositsPaused ? ' Deposits are currently paused.' : ''}
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 pt-3 border-t border-black/10 text-xs">
@@ -984,7 +985,7 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
                 sUSD contract <ExternalLink className="w-3 h-3" />
               </a>
               <a href={explorerAddress(ELYSIUM_MAINNET.usdcAddress)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium hover:text-black/70">
-                USDC token <ExternalLink className="w-3 h-3" />
+                USDG token <ExternalLink className="w-3 h-3" />
               </a>
               <button type="button" onClick={() => copy('sc', ELYSIUM_MAINNET.solvContract)} className="inline-flex items-center gap-1 font-medium hover:text-black/70 cursor-pointer">
                 Copy sUSD address {copied === 'sc' ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -1044,8 +1045,8 @@ export function SolvApp({ mode = 'vault' }: { mode?: 'vault' | 'stake' }) {
       )}
 
       <p className="text-xs text-black/50 leading-relaxed">
-        Non-custodial: transactions are signed in your own wallet. You need a little HYPE on Elysium for gas,
-        and USDC bridged to Elysium to deposit. The contract is unaudited; only deposit what you can afford to lose.
+        Non-custodial: transactions are signed in your own wallet. You need a little ETH on Robinhood Chain for gas,
+        and USDG on Robinhood Chain to deposit. The contract is unaudited; only deposit what you can afford to lose.
       </p>
     </div>
   );
@@ -1135,7 +1136,7 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
           <div>
             {title('sUSD')}
             <p className="text-black/70 text-base leading-relaxed mb-6">
-              Deposit USDC on Elysium and get sUSD 1:1. Redeem back to USDC whenever you want.
+              Deposit USDG on Robinhood Chain and get sUSD 1:1. Redeem back to USDG whenever you want.
             </p>
             <SolvApp />
           </div>
@@ -1145,23 +1146,23 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
           <div>
             {title('How SOLVER works')}
             <p className="text-black/70 text-base leading-relaxed mb-6">
-              sUSD is a dollar token on Kinetiq’s Elysium, an Arbitrum Orbit layer 2 for
-              Hyperliquid with about 100 ms blocks and HYPE gas.
+              sUSD is a dollar token on Robinhood Chain, an Ethereum layer 2 built on Arbitrum Orbit that
+              uses ETH for gas.
             </p>
             <div className="space-y-4 mb-6">
-              {card('1. Deposit USDC', 'Send canonical Elysium USDC to the sUSD contract and receive the same amount of sUSD.')}
-              {card('2. Use sUSD anywhere on Elysium', 'sUSD is a standard ERC-20 token, so you can hold it, send it, or use it in apps that accept it.')}
+              {card('1. Deposit USDG', 'Send USDG to the sUSD contract and receive the same amount of sUSD.')}
+              {card('2. Use sUSD anywhere on Robinhood Chain', 'sUSD is a standard ERC-20 token, so you can hold it, send it, or use it in apps that accept it.')}
               {card(
                 '3. Redeem any time',
                 <>
-                  Burn sUSD to get USDC back in one transaction. Backing is public: check the contract on{' '}
+                  Burn sUSD to get USDG back in one transaction. Backing is public: check the contract on{' '}
                   <a
                     href={ELYSIUM_MAINNET.explorerUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 underline underline-offset-2 text-black hover:text-black/70"
                   >
-                    elysium.kinetiq.xyz <ExternalLink className="w-3 h-3" />
+                    the Robinhood Chain explorer <ExternalLink className="w-3 h-3" />
                   </a>
                   .
                 </>
@@ -1175,20 +1176,20 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
           <div>
             {title('sUSD for apps')}
             <p className="text-black/70 text-base leading-relaxed mb-6">
-              sUSD is a plain ERC-20 on Elysium, so any app, merchant or treasury can accept, hold and pay
+              sUSD is a plain ERC-20 on Robinhood Chain, so any app, merchant or treasury can accept, hold and pay
               it out with standard EVM tooling.
             </p>
             <div className="rounded-2xl bg-[#2B2644] p-6 text-white space-y-4 mb-8">
               <div>
                 <h3 className="text-lg font-medium mb-1">Fast settlement</h3>
                 <p className="text-sm text-white/65 leading-relaxed">
-                  Payments settle in Elysium blocks of about 100 ms, with gas paid in HYPE.
+                  Payments confirm on Robinhood Chain in seconds, with gas paid in ETH.
                 </p>
               </div>
               <div className="pt-4 border-t border-white/10">
                 <h3 className="text-lg font-medium mb-1">Simple integration</h3>
                 <p className="text-sm text-white/65 leading-relaxed">
-                  Read balances with balanceOf, move funds with transfer, and let users redeem to USDC at the
+                  Read balances with balanceOf, move funds with transfer, and let users redeem to USDG at the
                   contract. No SDK or API key is needed.
                 </p>
               </div>
@@ -1213,10 +1214,10 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
             {title('News')}
             <div className="space-y-4 mt-6">
               <div className="rounded-2xl bg-white p-5 border border-black/10">
-                <p className="text-xs text-black/50 mb-1">November 9, 2026</p>
-                <h3 className="text-base font-medium mb-1.5">Elysium mainnet is live</h3>
+                <p className="text-xs text-black/50 mb-1">July 1, 2026</p>
+                <h3 className="text-base font-medium mb-1.5">Robinhood Chain mainnet is live</h3>
                 <p className="text-sm text-black/65 leading-relaxed">
-                  Kinetiq opened Elysium’s public mainnet (chain {ELYSIUM_MAINNET.chainIdDecimal}), the network
+                  Robinhood opened Robinhood Chain mainnet (chain {ELYSIUM_MAINNET.chainIdDecimal}), the network
                   SOLVER runs on.
                 </p>
               </div>
@@ -1226,19 +1227,19 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
                   {isStakingDeployed() ? 'Fixed-APR sUSD staking is live' : 'Fixed-APR sUSD staking is coming'}
                 </h3>
                 <p className="text-sm text-black/65 leading-relaxed">
-                  Lock sUSD for 30 to 360 days and earn 5.6% to 26.2% APR in USDC, fully pre-funded from the reward pool.
+                  Lock sUSD for 30 to 360 days and earn 5.6% to 26.2% APR in USDG, fully pre-funded from the reward pool.
                   SLVR token staking will follow with the same rates.
                 </p>
               </div>
               <div className="rounded-2xl bg-white p-5 border border-black/10">
                 <p className="text-xs text-black/50 mb-1">sUSD</p>
                 <h3 className="text-base font-medium mb-1.5">
-                  {isSolvDeployed() ? 'USDC deposits are open' : 'Contract launching soon'}
+                  {isSolvDeployed() ? 'USDG deposits are open' : 'Contract launching soon'}
                 </h3>
                 <p className="text-sm text-black/65 leading-relaxed">
                   {isSolvDeployed()
-                    ? 'The USDC-backed sUSD contract is live on Elysium mainnet.'
-                    : 'The USDC-backed sUSD contract is being prepared for Elysium mainnet.'}
+                    ? 'The USDG-backed sUSD contract is live on Robinhood Chain mainnet.'
+                    : 'The USDG-backed sUSD contract is being prepared for Robinhood Chain mainnet.'}
                 </p>
               </div>
             </div>
@@ -1251,15 +1252,15 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
             <div className="space-y-4 mt-6">
               {card(
                 'Non-custodial interface',
-                `SOLVER is a web interface for the sUSD smart contract on Elysium mainnet (chain ${ELYSIUM_MAINNET.chainIdDecimal}). You keep sole control of your keys and sign every transaction yourself.`
+                `SOLVER is a web interface for the sUSD smart contract on Robinhood Chain mainnet (chain ${ELYSIUM_MAINNET.chainIdDecimal}). You keep sole control of your keys and sign every transaction yourself.`
               )}
               {card(
                 'Risks',
-                'Blockchain transactions are irreversible. The contract is unaudited and depends on USDC and the Elysium network. Use it at your own risk and verify contract addresses before signing.'
+                'Blockchain transactions are irreversible. The contract is unaudited and depends on USDG and the Robinhood Chain network. Use it at your own risk and verify contract addresses before signing.'
               )}
               {card(
                 'Staking',
-                'Staking rewards are paid in USDC from a reward pool funded by the SOLVER team. Rates are fixed for each stake at the moment you stake and are only offered while the pool can fund them. sUSD itself does not pay interest, and nothing here is investment advice.'
+                'Staking rewards are paid in USDG from a reward pool funded by the SOLVER team. Rates are fixed for each stake at the moment you stake and are only offered while the pool can fund them. sUSD itself does not pay interest, and nothing here is investment advice.'
               )}
             </div>
           </div>
@@ -1271,11 +1272,11 @@ export function ActionModal({ view, onClose, onSwitchView }: ActionModalProps) {
             <div className="space-y-4 mt-6">
               {card(
                 'What we collect',
-                'This site has no accounts, cookies or analytics of its own. Your wallet address is only used in your browser to read balances and build transactions. Fonts are loaded from Google Fonts, and balance reads go to the public Elysium RPC.'
+                'This site has no accounts, cookies or analytics of its own. Your wallet address is only used in your browser to read balances and build transactions. Fonts are loaded from Google Fonts, and balance reads go to the public Robinhood Chain RPC.'
               )}
               {card(
                 'Public blockchain data',
-                'Addresses and transactions on Elysium are permanently public and visible on the Elysium explorer.'
+                'Addresses and transactions on Robinhood Chain are permanently public and visible on the Robinhood Chain explorer.'
               )}
             </div>
           </div>

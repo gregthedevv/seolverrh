@@ -15,13 +15,13 @@ export function timeAgo(ts?: number): string {
   return new Date(ts * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-const META: Record<Activity['kind'], { label: string; sign: '+' | '−' | ''; unit: 'sUSD' | 'USDC'; tone: string }> = {
+const META: Record<Activity['kind'], { label: string; sign: '+' | '−' | ''; unit: 'sUSD' | 'USDG'; tone: string }> = {
   deposit: { label: 'Deposited', sign: '+', unit: 'sUSD', tone: 'bg-emerald-100 text-emerald-800' },
   redeem: { label: 'Redeemed', sign: '−', unit: 'sUSD', tone: 'bg-sky-100 text-sky-800' },
   send: { label: 'Sent', sign: '−', unit: 'sUSD', tone: 'bg-black/5 text-black/70' },
   receive: { label: 'Received', sign: '+', unit: 'sUSD', tone: 'bg-emerald-100 text-emerald-800' },
   stake: { label: 'Staked', sign: '', unit: 'sUSD', tone: 'bg-violet-100 text-violet-800' },
-  claim: { label: 'Claimed', sign: '+', unit: 'USDC', tone: 'bg-emerald-100 text-emerald-800' },
+  claim: { label: 'Claimed', sign: '+', unit: 'USDG', tone: 'bg-emerald-100 text-emerald-800' },
   withdraw: { label: 'Withdrew', sign: '+', unit: 'sUSD', tone: 'bg-black/5 text-black/70' },
 };
 
@@ -43,13 +43,13 @@ export function ActivityList({
         const m = META[a.kind];
         const detail =
           a.kind === 'stake' && a.tier !== undefined
-            ? `${STAKE_TIERS[a.tier]?.label ?? ''}${a.reward !== undefined ? ` · earns ${formatUnits(a.reward, decimals, 2)} USDC` : ''}`
+            ? `${STAKE_TIERS[a.tier]?.label ?? ''}${a.reward !== undefined ? ` · earns ${formatUnits(a.reward, decimals, 2)} USDG` : ''}`
             : a.counterparty
             ? `${a.kind === 'send' ? 'to' : 'from'} ${short(a.counterparty)}`
             : a.kind === 'deposit'
-            ? 'USDC → sUSD'
+            ? 'USDG → sUSD'
             : a.kind === 'redeem'
-            ? 'sUSD → USDC'
+            ? 'sUSD → USDG'
             : '';
         return (
           <li key={`${a.hash}-${a.logIndex}`} className="flex items-center gap-3 py-3 min-w-0">

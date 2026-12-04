@@ -1,5 +1,4 @@
 import React from 'react';
-import { SLVR_CA } from './components/ContractAddress';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { PageShell, PageTitle } from './AppPage';
 import {
@@ -84,7 +83,7 @@ const Cta = () => (
       <p className="text-2xl font-medium" style={{ letterSpacing: '-0.02em' }}>
         Ready to try SOLVER?
       </p>
-      <p className="text-white/65 mt-1">Deposit USDC, get sUSD 1:1, and stake it for a fixed APR.</p>
+      <p className="text-white/65 mt-1">Deposit USDG, get sUSD 1:1, and stake it for a fixed APR.</p>
     </div>
     <a href={APP_URL} className="inline-flex items-center gap-3 bg-white text-black font-medium pl-7 pr-2 py-2 rounded-full hover:bg-white/90 self-start sm:self-auto">
       Open the app
@@ -103,7 +102,7 @@ export function FeaturesPage() {
       <div className="max-w-5xl mx-auto">
         <PageTitle
           title="Everything SOLVER does"
-          lead="A USDC-backed dollar token on Elysium with fixed-APR staking, live on-chain proof of backing, and a small, readable set of contracts. Here is every feature, how it works and what its limits are."
+          lead="A USDG-backed dollar token on Robinhood Chain with fixed-APR staking, live on-chain proof of backing, and a small, readable set of contracts. Here is every feature, how it works and what its limits are."
         />
         <SectionNav
           items={[
@@ -121,29 +120,29 @@ export function FeaturesPage() {
         <Section
           id="vault"
           title="Dollar vault"
-          lead="The core of SOLVER: a smart contract that holds USDC and issues sUSD one-for-one."
+          lead="The core of SOLVER: a smart contract that holds USDG and issues sUSD one-for-one."
         >
           <Grid>
             <Item title="Deposit" dark>
-              Send canonical Elysium USDC to the vault and receive exactly the same amount of sUSD. Your first deposit asks
-              for a USDC approval, then the deposit.
+              Send canonical Robinhood Chain USDG to the vault and receive exactly the same amount of sUSD. Your first deposit asks
+              for a USDG approval, then the deposit.
             </Item>
             <Item title="Redeem any time" dark>
-              Burn sUSD and receive the same amount of USDC in one transaction. Redemptions can never be paused by anyone,
+              Burn sUSD and receive the same amount of USDG in one transaction. Redemptions can never be paused by anyone,
               including the owner.
             </Item>
             <Item title="Send" dark>
-              sUSD is a standard ERC-20 token. Send it to any Elysium address straight from the app, or hold it like any
+              sUSD is a standard ERC-20 token. Send it to any Robinhood Chain address straight from the app, or hold it like any
               other token.
             </Item>
             <Item title="1:1 backing">
-              sUSD is only created when USDC comes in. There is no owner mint and no way to create sUSD out of thin air.
+              sUSD is only created when USDG comes in. There is no owner mint and no way to create sUSD out of thin air.
             </Item>
-            <Item title="Same decimals as USDC">
-              sUSD uses USDC’s decimals (6), so 1 sUSD always corresponds to exactly 1 USDC unit for unit.
+            <Item title="Same decimals as USDG">
+              sUSD uses USDG’s decimals (6), so 1 sUSD always corresponds to exactly 1 USDG unit for unit.
             </Item>
             <Item title="No yield on the vault">
-              The vault does not lend or invest your USDC; it simply holds it. Rewards come only from staking (below).
+              The vault does not lend or invest your USDG; it simply holds it. Rewards come only from staking (below).
             </Item>
           </Grid>
         </Section>
@@ -151,7 +150,7 @@ export function FeaturesPage() {
         <Section
           id="staking"
           title="Fixed-APR staking"
-          lead="Lock sUSD for a fixed period and earn USDC at a fixed rate. Your full reward is set the moment you stake."
+          lead="Lock sUSD for a fixed period and earn USDG at a fixed rate. Your full reward is set the moment you stake."
         >
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
             {STAKE_TIERS.map((t) => (
@@ -160,18 +159,18 @@ export function FeaturesPage() {
                 <p className="text-3xl font-medium tabular-nums text-emerald-300" style={{ letterSpacing: '-0.02em' }}>
                   {formatApr(t.aprBps)}
                 </p>
-                <p className="text-xs text-white/55">fixed APR, paid in USDC</p>
+                <p className="text-xs text-white/55">fixed APR, paid in USDG</p>
               </div>
             ))}
           </div>
           <Grid>
             <Item title="Reward fixed at stake time">
-              Reward = amount × APR × lock days ÷ 365. Example: 1,000 sUSD for 360 days at 26.2% earns about 258.41 USDC. The
+              Reward = amount × APR × lock days ÷ 365. Example: 1,000 sUSD for 360 days at 26.2% earns about 258.41 USDG. The
               app shows the exact amount before you confirm.
             </Item>
             <Item title="Every stake is pre-funded">
-              A stake is only accepted if the reward pool already holds enough unreserved USDC to pay its full reward. That
-              USDC is reserved for you and the owner cannot take it back.
+              A stake is only accepted if the reward pool already holds enough unreserved USDG to pay its full reward. That
+              USDG is reserved for you and the owner cannot take it back.
             </Item>
             <Item title="Claim any time">
               Rewards accrue every second. Claim whatever has accrued whenever you like, across all your stakes, in one
@@ -193,8 +192,8 @@ export function FeaturesPage() {
 
         <Section id="solv" title="SLVR token staking" lead="Coming soon.">
           <Item title="Same locks, same rates" tag="Soon">
-            SLVR staking is planned with the same lock periods and APRs as sUSD staking. The SLVR token is live; its staking
-            contract is not live yet, and the rates will be confirmed at launch.
+            SLVR staking is planned with the same lock periods and APRs as sUSD staking. The SLVR token and its staking
+            contract are not live yet, and the rates will be confirmed at launch.
           </Item>
         </Section>
 
@@ -205,16 +204,16 @@ export function FeaturesPage() {
               and no automatic reconnects.
             </Item>
             <Item title="Automatic network setup">
-              The app adds Elysium (chain {ELYSIUM_MAINNET.chainIdDecimal}) to your wallet and switches to it for you.
+              The app adds Robinhood Chain (chain {ELYSIUM_MAINNET.chainIdDecimal}) to your wallet and switches to it for you.
             </Item>
             <Item title="Add sUSD to your wallet">One tap shows sUSD in your wallet’s token list.</Item>
             <Item title="Getting-started guide">
-              New to Elysium? The app walks you through getting HYPE for gas and bringing USDC over, with a warning about fake
+              New to Robinhood Chain? The app walks you through getting ETH for gas and bringing USDG over, with a warning about fake
               bridges.
             </Item>
-            <Item title="Live balances">HYPE, USDC and sUSD balances read straight from the chain, with a refresh button.</Item>
+            <Item title="Live balances">ETH, USDG and sUSD balances read straight from the chain, with a refresh button.</Item>
             <Item title="Reliable reads">
-              Contract reads are bundled into a single Multicall request and retried automatically when the public RPC is busy.
+              Contract reads are batched into as few requests as possible and retried automatically when the public RPC is busy.
             </Item>
           </Grid>
         </Section>
@@ -222,7 +221,7 @@ export function FeaturesPage() {
         <Section id="transparency" title="Transparency" lead="Don’t trust the website; check the chain.">
           <Grid>
             <Item title="On-chain backing panel">
-              The app shows USDC held by the vault next to sUSD supply, read live from the contracts.
+              The app shows USDG held by the vault next to sUSD supply, read live from the contracts.
             </Item>
             <Item title="Stats page">
               <a href={routeHref('stats')} className="font-medium underline underline-offset-2">
@@ -240,23 +239,23 @@ export function FeaturesPage() {
                 <li>Pause new deposits (redemptions keep working).</li>
                 <li>Pause new stakes (claims and withdrawals keep working).</li>
                 <li>Top up the staking reward pool.</li>
-                <li>Withdraw only USDC that is not reserved for stakers.</li>
+                <li>Withdraw only USDG that is not reserved for stakers.</li>
                 <li>Transfer ownership in two steps (e.g. to a Safe multisig).</li>
               </ul>
             </Item>
             <Item title="Nobody can">
               <ul className="list-disc pl-5 space-y-1">
-                <li>Mint sUSD without depositing USDC.</li>
-                <li>Move users’ USDC out of the vault.</li>
+                <li>Mint sUSD without depositing USDG.</li>
+                <li>Move users’ USDG out of the vault.</li>
                 <li>Pause redemptions, reward claims or unlocked withdrawals.</li>
-                <li>Touch staked sUSD or USDC reserved for stakers.</li>
+                <li>Touch staked sUSD or USDG reserved for stakers.</li>
               </ul>
             </Item>
           </Grid>
           <div className="rounded-2xl bg-amber-50 border border-amber-200/70 p-6 mt-4 text-[15px] text-black/70 leading-relaxed">
             <p className="font-medium text-black mb-1">Risks</p>
-            The contracts have not been independently audited. SOLVER also depends on USDC and on the Elysium network and
-            its bridge to HyperEVM. Bugs or failures in any of these could cause losses. Only deposit what you can afford to
+            The contracts have not been independently audited. SOLVER also depends on USDG and its issuer Paxos, and on
+            Robinhood Chain and its bridges. Bugs or failures in any of these could cause losses. Only deposit what you can afford to
             lose.
           </div>
         </Section>
@@ -265,8 +264,8 @@ export function FeaturesPage() {
           <Rows
             rows={[
               ['Protocol fees', 'None: deposits, redemptions, transfers and staking are free at the contract level.'],
-              ['Network gas', 'Paid in HYPE on Elysium, typically a tiny fraction of a cent per transaction.'],
-              ['Minimums', 'None for deposits; a stake must be large enough to earn at least one USDC unit.'],
+              ['Network gas', 'Paid in ETH on Robinhood Chain, usually a small amount per transaction.'],
+              ['Minimums', 'None for deposits; a stake must be large enough to earn at least one USDG unit.'],
             ]}
           />
         </Section>
@@ -303,9 +302,7 @@ export function EcosystemPage() {
         'Coming soon'
       ),
     ],
-    ['SLVR token', <Ext href={explorerAddress(SLVR_CA)}>{SLVR_CA}</Ext>],
-    ['USDC (backing asset)', <Ext href={explorerAddress(ELYSIUM_MAINNET.usdcAddress)}>{ELYSIUM_MAINNET.usdcAddress}</Ext>],
-    ['Multicall3', <Ext href={explorerAddress('0xcA11bde05977b3631167028862bE2a173976CA11')}>0xcA11bde05977b3631167028862bE2a173976CA11</Ext>],
+    ['USDG (backing asset)', <Ext href={explorerAddress(ELYSIUM_MAINNET.usdcAddress)}>{ELYSIUM_MAINNET.usdcAddress}</Ext>],
   ];
 
   return (
@@ -313,12 +310,12 @@ export function EcosystemPage() {
       <div className="max-w-5xl mx-auto">
         <PageTitle
           title="The SOLVER ecosystem"
-          lead="SOLVER lives on Elysium, Kinetiq’s layer 2 for Hyperliquid, and is backed by canonical USDC. Here is the network it runs on, the pieces it depends on, and how to get connected."
+          lead="SOLVER lives on Robinhood Chain and is backed by USDG, the chain’s native dollar stablecoin. Here is the network it runs on, the pieces it depends on, and how to get connected."
         />
         <SectionNav
           items={[
-            ['elysium', 'Elysium'],
-            ['usdc', 'USDC'],
+            ['network', 'Robinhood Chain'],
+            ['usdg', 'USDG'],
             ['bridge', 'Getting funds in'],
             ['infra', 'Infrastructure'],
             ['wallets', 'Wallets'],
@@ -327,50 +324,48 @@ export function EcosystemPage() {
         />
 
         <Section
-          id="elysium"
-          title="Elysium network"
-          lead="An Arbitrum Orbit chain built by Kinetiq that settles to HyperEVM, runs alongside HyperCore, and uses HYPE for gas. Public mainnet opened on November 9, 2026."
+          id="network"
+          title="Robinhood Chain"
+          lead="A permissionless Ethereum layer 2 built by Robinhood on Arbitrum Orbit. It settles to Ethereum and uses ETH for gas. Mainnet opened on July 1, 2026."
         >
           <Rows
             rows={[
               ['Chain ID', `${ELYSIUM_MAINNET.chainIdDecimal} (${ELYSIUM_MAINNET.chainIdHex})`],
-              ['Gas token', 'HYPE (18 decimals), bridged 1:1 from HyperEVM'],
-              ['Block time', 'About 100 ms'],
+              ['Gas token', 'ETH (18 decimals)'],
               ['Settlement', ELYSIUM_MAINNET.settlementChain],
               ['Public RPC', ELYSIUM_MAINNET.rpcUrl],
-              ['Explorer', <Ext href={ELYSIUM_MAINNET.explorerUrl}>elysium.kinetiq.xyz</Ext>],
-              ['Builder', 'Kinetiq (also behind kHYPE liquid staking)'],
+              ['Explorer', <Ext href={ELYSIUM_MAINNET.explorerUrl}>robinhoodchain.blockscout.com</Ext>],
+              ['Docs', <Ext href="https://docs.robinhood.com/chain/">docs.robinhood.com/chain</Ext>],
             ]}
           />
           <p className="text-sm text-black/55 mt-3">
-            Not to be confused with the older, unrelated “Elysium” chain from Vulcan Forged (chain IDs 1338/1339). Always check
-            for chain ID {ELYSIUM_MAINNET.chainIdDecimal}.
+            The testnet uses chain ID 46630. Always check for chain ID {ELYSIUM_MAINNET.chainIdDecimal} before you sign.
           </p>
         </Section>
 
         <Section
-          id="usdc"
-          title="USDC: the backing asset"
-          lead="Every sUSD is backed by canonical USDC on Elysium. USDC brought onto Elysium through the canonical bridge stays backed on HyperEVM."
+          id="usdg"
+          title="USDG: the backing asset"
+          lead="Every sUSD is backed by USDG (Global Dollar), the dollar stablecoin issued by Paxos and listed in Robinhood Chain’s official contracts."
         >
           <Grid cols={2}>
-            <Item title="Use the canonical USDC" dark>
+            <Item title="Use the official USDG" dark>
               Only <span className="font-medium text-white break-all">{ELYSIUM_MAINNET.usdcAddress}</span> works with SOLVER.
-              Look-alike tokens exist, so check the address before you bridge or swap.
+              Several look-alike “USDG” tokens exist on Robinhood Chain, so always check the full address.
             </Item>
-            <Item title="Why USDC">
-              USDC is a widely used dollar stablecoin, and on Elysium it arrives through the official canonical bridge from
-              HyperEVM, so one token address covers everyone.
+            <Item title="Why USDG">
+              Robinhood Chain uses USDG as its native stablecoin, and there is no Circle-issued USDC on the chain. Stablecoins
+              bridged in through supported routes usually arrive as USDG.
             </Item>
           </Grid>
         </Section>
 
-        <Section id="bridge" title="Getting funds into Elysium" lead="You need a little HYPE for gas and USDC to deposit.">
+        <Section id="bridge" title="Getting funds into Robinhood Chain" lead="You need a little ETH for gas and USDG to deposit.">
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
-              ['Have HYPE and USDC on HyperEVM', 'Withdraw from an exchange or move them from HyperCore to HyperEVM.'],
-              ['Bridge to Elysium', 'Use the official Kinetiq bridge linked from elysium.kinetiq.xyz. HYPE moves 1:1 and becomes your gas.'],
-              ['Deposit in SOLVER', 'Open the app, deposit USDC and receive sUSD 1:1.'],
+              ['Get ETH for gas', 'Bridge ETH from Ethereum with the Arbitrum canonical bridge (about 10 minutes), or use a partner route listed in Robinhood’s docs.'],
+              ['Get USDG', 'Bridge stablecoins through a route listed in Robinhood’s bridging docs, or swap for USDG on Robinhood Chain.'],
+              ['Deposit in SOLVER', 'Open the app, deposit USDG and receive sUSD 1:1.'],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-2xl bg-white border border-black/10 p-6">
                 <span className="w-8 h-8 rounded-full bg-[#2B2644] text-white text-sm font-medium flex items-center justify-center mb-3">{i + 1}</span>
@@ -380,20 +375,20 @@ export function EcosystemPage() {
             ))}
           </ol>
           <div className="rounded-2xl bg-amber-50 border border-amber-200/70 p-5 mt-4 text-sm text-black/70 leading-relaxed">
-            Fake Elysium bridges and phishing RPCs appear around every launch. Only use links from Kinetiq’s official site, and
-            check the address bar before you connect your wallet. Withdrawals from Elysium back to HyperEVM take a waiting
-            period; they are not instant.
+            Fake Robinhood Chain bridges and look-alike sites already exist. Only use routes listed in{' '}
+            <Ext href="https://docs.robinhood.com/chain/bridging/">Robinhood’s bridging docs</Ext>, and check the address bar
+            before you connect your wallet. Withdrawals to Ethereum through the canonical bridge take about 7 days.
           </div>
         </Section>
 
         <Section id="infra" title="Infrastructure" lead="The building blocks SOLVER relies on.">
           <Grid>
-            <Item title="Conduit">Operates the Elysium network and its public RPC.</Item>
-            <Item title="Alchemy">Elysium’s primary RPC provider, for apps that need higher rate limits.</Item>
-            <Item title="Arbitrum Orbit">The rollup stack Elysium is built on, so standard EVM tools work unchanged.</Item>
-            <Item title="Blockscout explorer">Look up every transaction, contract and balance at elysium.kinetiq.xyz.</Item>
-            <Item title="Multicall3">Lets the app read many values in one request, keeping it fast and within rate limits.</Item>
-            <Item title="Safe">Safe multisig contracts are deployed on Elysium, so contract ownership can be shared across signers.</Item>
+            <Item title="Arbitrum Orbit">The rollup stack Robinhood Chain is built on, so standard EVM tools work unchanged.</Item>
+            <Item title="Blockscout explorer">The official explorer: look up every transaction, contract and balance.</Item>
+            <Item title="Alchemy">Robinhood Chain’s recommended RPC provider, for apps that need higher rate limits.</Item>
+            <Item title="LayerZero">Cross-chain messaging and asset bridging used across Robinhood Chain.</Item>
+            <Item title="Paxos">Issuer of USDG, the stablecoin that backs every sUSD.</Item>
+            <Item title="Ethereum">The layer 1 that Robinhood Chain settles to.</Item>
           </Grid>
           <p className="text-sm text-black/55 mt-4">
             These are the tools and networks SOLVER uses. Listing them does not imply a partnership or endorsement.
