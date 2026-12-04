@@ -2,8 +2,8 @@
 pragma solidity 0.8.24;
 
 /**
- * @title SolvStaking — lock sUSD, earn a fixed APR in USDC
- * @notice Stake sUSD for a fixed lock and earn a fixed APR, paid in USDC:
+ * @title SolvStaking — lock sUSD, earn a fixed APR in USDG
+ * @notice Stake sUSD for a fixed lock and earn a fixed APR, paid in USDG:
  *           30 days  →  4.00% APR
  *           90 days  →  5.00% APR
  *          180 days  →  6.00% APR
@@ -12,14 +12,14 @@ pragma solidity 0.8.24;
  *         The full reward for a stake is fixed when you stake
  *         (amount × APR × lock / 365 days) and accrues linearly until unlock.
  *         Every stake is fully pre-funded: a new stake is only accepted if the
- *         contract already holds enough unreserved USDC to pay its full reward.
- *         So every promised reward is backed by USDC sitting in this contract.
+ *         contract already holds enough unreserved USDG to pay its full reward.
+ *         So every promised reward is backed by USDG sitting in this contract.
  *
  *         - Claim accrued rewards any time.
  *         - Withdraw sUSD after the lock ends (pays any remaining reward too).
- *         - The owner funds the USDC reward pool and can pause NEW stakes.
- *         - The owner can NEVER touch staked sUSD or USDC reserved for stakers;
- *           only unreserved USDC can be withdrawn.
+ *         - The owner funds the USDG reward pool and can pause NEW stakes.
+ *         - The owner can NEVER touch staked sUSD or USDG reserved for stakers;
+ *           only unreserved USDG can be withdrawn.
  *
  *         Unaudited. Get an independent audit before holding meaningful value.
  */
@@ -31,8 +31,8 @@ interface IERC20 {
 contract SolvStaking {
     struct Position {
         uint128 amount; // sUSD staked
-        uint128 reward; // total USDC reward for the full lock
-        uint128 claimed; // USDC reward already paid
+        uint128 reward; // total USDG reward for the full lock
+        uint128 claimed; // USDG reward already paid
         uint64 startAt;
         uint64 unlockAt;
         uint8 tier;
@@ -43,14 +43,14 @@ contract SolvStaking {
     uint256 private constant YEAR = 365 days;
 
     address public immutable stakingToken; // sUSD
-    address public immutable rewardToken; // USDC
+    address public immutable rewardToken; // USDG
 
     address public owner;
     address public pendingOwner;
     bool public stakingPaused;
 
     uint256 public totalStaked; // sUSD currently staked
-    uint256 public totalRewardDebt; // USDC promised to stakers and not yet paid
+    uint256 public totalRewardDebt; // USDG promised to stakers and not yet paid
     mapping(address => uint256) public stakedOf;
     mapping(address => Position[]) private _positions;
 
@@ -79,7 +79,7 @@ contract SolvStaking {
     }
 
     /// @param susd  USD Solv (sUSD) contract address
-    /// @param usdc  Canonical USDC on Robinhood Chain: 0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65
+    /// @param usdc  Canonical USDG on Robinhood Chain: 0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65
     constructor(address susd, address usdc) {
         require(susd.code.length > 0 && usdc.code.length > 0, "Staking: bad token");
         require(susd != usdc, "Staking: same token");
@@ -108,14 +108,14 @@ contract SolvStaking {
         revert("Staking: bad tier");
     }
 
-    /// @notice Full USDC reward for staking `amount` in `tier`.
+    /// @notice Full USDG reward for staking `amount` in `tier`.
     function quoteReward(uint256 amount, uint8 tier) public pure returns (uint256) {
         return (amount * aprBps(tier) * lockDuration(tier)) / (BPS * YEAR);
     }
 
     // -------------------------------------------------------------- Views
 
-    /// @notice USDC in the contract that is not reserved for stakers.
+    /// @notice USDG in the contract that is not reserved for stakers.
     function availableRewards() public view returns (uint256) {
         uint256 bal = IERC20(rewardToken).balanceOf(address(this));
         return bal > totalRewardDebt ? bal - totalRewardDebt : 0;
@@ -146,7 +146,7 @@ contract SolvStaking {
         return _claimable(_positions[account][id]);
     }
 
-    /// @notice Total USDC the account can claim right now across all stakes.
+    /// @notice Total USDG the account can claim right now across all stakes.
     function earned(address account) external view returns (uint256 total) {
         Position[] storage ps = _positions[account];
         for (uint256 i = 0; i < ps.length; i++) {
@@ -189,7 +189,7 @@ contract SolvStaking {
         emit Staked(msg.sender, id, amount, tier, reward, unlockAt);
     }
 
-    /// @notice Claim accrued USDC from every stake you have.
+    /// @notice Claim accrued USDG from every stake you have.
     function getReward() external nonReentrant {
         Position[] storage ps = _positions[msg.sender];
         uint256 total;
@@ -231,8 +231,8 @@ contract SolvStaking {
 
     // -------------------------------------------------------------- Owner
 
-    /// @notice Add USDC to the reward pool. Approve this contract first.
-    ///         Anyone may fund; only the owner can withdraw unreserved USDC.
+    /// @notice Add USDG to the reward pool. Approve this contract first.
+    ///         Anyone may fund; only the owner can withdraw unreserved USDG.
     function fundRewards(uint256 amount) external nonReentrant {
         require(amount > 0, "Staking: zero amount");
         uint256 before = IERC20(rewardToken).balanceOf(address(this));
@@ -241,7 +241,7 @@ contract SolvStaking {
         emit RewardsFunded(msg.sender, amount);
     }
 
-    /// @notice Take back USDC that is NOT reserved for stakers.
+    /// @notice Take back USDG that is NOT reserved for stakers.
     function withdrawUnreserved(address to, uint256 amount) external onlyOwner nonReentrant {
         require(to != address(0), "Staking: zero address");
         require(amount > 0 && amount <= availableRewards(), "Staking: exceeds unreserved");
@@ -255,7 +255,7 @@ contract SolvStaking {
         emit StakingPaused(paused);
     }
 
-    /// @notice Recover tokens sent here by mistake. Never sUSD or USDC.
+    /// @notice Recover tokens sent here by mistake. Never sUSD or USDG.
     function recoverToken(address token, address to) external onlyOwner nonReentrant {
         require(token != stakingToken && token != rewardToken, "Staking: protected token");
         require(to != address(0), "Staking: zero address");

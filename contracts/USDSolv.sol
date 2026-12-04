@@ -4,14 +4,14 @@ pragma solidity 0.8.24;
 /**
  * @title USD Solv (sUSD) — USDG-backed 1:1 vault token on Robinhood Chain
  * @notice Deposit USDG on Robinhood Chain and receive sUSD 1:1. Redeem sUSD at any
- *         time to get the same amount of USDC back.
+ *         time to get the same amount of USDG back.
  *
  *         Trust model (kept deliberately small):
- *         - There is NO owner mint. sUSD is only created by depositing USDC.
- *         - The owner can NEVER move users' USDC. The only USDC the owner can
- *           sweep is surplus above totalSupply (e.g. USDC sent here by mistake).
+ *         - There is NO owner mint. sUSD is only created by depositing USDG.
+ *         - The owner can NEVER move users' USDG. The only USDG the owner can
+ *           sweep is surplus above totalSupply (e.g. USDG sent here by mistake).
  *         - The owner can pause NEW deposits. Redemptions can never be paused.
- *         - Invariant: USDC.balanceOf(this) >= totalSupply at all times.
+ *         - Invariant: USDG.balanceOf(this) >= totalSupply at all times.
  *
  *         This contract earns no yield. Get an independent audit before holding
  *         meaningful value in it.
@@ -111,12 +111,12 @@ contract USDSolv {
 
     // ---------------------------------------------------------- Vault logic
 
-    /// @notice Total USDC held as collateral.
+    /// @notice Total USDG held as collateral.
     function totalAssets() public view returns (uint256) {
         return IERC20Minimal(asset).balanceOf(address(this));
     }
 
-    /// @notice Deposit `amount` USDC (approve this contract first) and mint
+    /// @notice Deposit `amount` USDG (approve this contract first) and mint
     ///         the same amount of sUSD to the caller.
     function deposit(uint256 amount) external returns (uint256) {
         return depositTo(amount, msg.sender);
@@ -139,7 +139,7 @@ contract USDSolv {
         return amount;
     }
 
-    /// @notice Burn `amount` sUSD and receive the same amount of USDC.
+    /// @notice Burn `amount` sUSD and receive the same amount of USDG.
     ///         Never pausable.
     function redeem(uint256 amount) external returns (uint256) {
         return redeemTo(amount, msg.sender);
@@ -167,7 +167,7 @@ contract USDSolv {
         emit DepositsPaused(paused);
     }
 
-    /// @notice Recover tokens sent here by mistake. For USDC, only the surplus
+    /// @notice Recover tokens sent here by mistake. For USDG, only the surplus
     ///         above totalSupply can ever be swept, so backing stays 1:1.
     function sweep(address token, address to) external onlyOwner nonReentrant {
         require(to != address(0), "USDSolv: zero address");
