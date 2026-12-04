@@ -1,7 +1,7 @@
 import React from 'react';
 
-export const X_URL = 'https://x.com/solvervault';
-export const X_HANDLE = '@solvervault';
+export const X_URL = 'https://x.com/solvervaultrh';
+export const X_HANDLE = '@solvervaultrh';
 
 export function XIcon({ className = '' }: { className?: string }) {
   return (
