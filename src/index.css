@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-weight-medium: 600;
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: #F5F5F5;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: #F5F5F5;
+  color: #000000;
+}
+
+* {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .backers-track {
+    animation-play-state: paused !important;
+  }
+}

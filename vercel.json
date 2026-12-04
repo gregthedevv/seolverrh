@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/app", "destination": "/index.html" },
+    { "source": "/stake", "destination": "/index.html" },
+    { "source": "/stats", "destination": "/index.html" },
+    { "source": "/owner", "destination": "/index.html" },
+    { "source": "/features", "destination": "/index.html" },
+    { "source": "/ecosystem", "destination": "/index.html" },
+    { "source": "/how-it-works", "destination": "/index.html" },
+    { "source": "/commerce", "destination": "/index.html" }
+  ]
+}
